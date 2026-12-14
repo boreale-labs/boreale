@@ -92,12 +92,13 @@ PROJECTS: dict[str, dict] = {
     ),
     "sillage": dict(
         name="Sillage", console=0.62,
-        tagline="See what your homebrews left behind",
+        tagline="Tidy your Switch SD card",
         features="Scan · Preview · Quarantine · Undo",
         frame=SQUARE, line=HIGH, mountains=False, scale=0.8,
         glyph=(
-            f'<circle cx="86" cy="120" r="12" fill="{SNOW}"/>'
-            + snow("M104 112 C 132 100, 160 100, 188 82 M104 128 C 136 128, 164 134, 190 134 M104 144 C 132 156, 160 168, 188 186", 10, fill=False)
+            snow("M96 66 L 142 66 L 164 88 L 164 190 Q 164 196 158 196 L 98 196 Q 92 196 92 190 L 92 72 Q 92 66 96 66 Z", 10, fill=False)
+            + snow("M108 82 L 108 96 M122 82 L 122 96 M136 82 L 136 96", 7, fill=False)
+            + snow("M106 136 C 118 122, 130 150, 142 136 S 150 132, 152 134 M106 164 C 118 150, 130 178, 142 164 S 150 160, 152 162", 8, fill=False)
         ),
     ),
     "aurore": dict(
@@ -278,8 +279,8 @@ def _playshelf(ink: str, t: int) -> str:
 
 
 def _sillage(ink: str, t: int) -> str:
-    return (f'<circle cx="84" cy="128" r="{14 + t // 2}" fill="{ink}"/>'
-            f'<path d="M108 116 C 136 104, 164 104, 190 84 M108 132 C 140 132, 168 138, 192 138 M108 148 C 136 160, 164 172, 190 190" fill="none" stroke="{ink}" stroke-width="{12 + t}" stroke-linecap="round"/>')
+    return (f'<path d="M96 66 L 142 66 L 164 88 L 164 190 Q 164 196 158 196 L 98 196 Q 92 196 92 190 L 92 72 Q 92 66 96 66 Z" fill="none" stroke="{ink}" stroke-width="{10 + t}" stroke-linejoin="round"/>'
+            f'<path d="M104 140 C 118 124, 130 156, 144 140 S 150 136, 154 138" fill="none" stroke="{ink}" stroke-width="{10 + t}" stroke-linecap="round"/>')
 
 
 def _aurore(ink: str, t: int) -> str:
