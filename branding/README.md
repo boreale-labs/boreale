@@ -6,7 +6,7 @@ The look shared by Boréale and its projects, kept here once: every project's ma
 
 Every mark follows one rule, set by PlayGuard's and PlayShelf's: **a frame in the aurora's colours around the night, one drawing in snow inside**.
 
-One folder per product: `boreale`, `playguard`, `playshelf`, `aurore`, `ha` (Boréale for Home Assistant), `atlas`. Each holds the same files:
+One folder per product: `boreale`, `playguard`, `playshelf`, `aurore`, `ha` (Boréale for Home Assistant), `atlas`, `sillage`. Each holds the same files:
 
 | File | What | Where |
 |---|---|---|

@@ -90,6 +90,16 @@ PROJECTS: dict[str, dict] = {
             '<path d="M52 118 L 204 118 M52 182 L 204 182" stroke="url(#i-colour)" stroke-width="7" stroke-linecap="round"/>'
         ),
     ),
+    "sillage": dict(
+        name="Sillage", console=0.62,
+        tagline="See what your homebrews left behind",
+        features="Scan · Preview · Quarantine · Undo",
+        frame=SQUARE, line=HIGH, mountains=False, scale=0.8,
+        glyph=(
+            f'<circle cx="86" cy="120" r="12" fill="{SNOW}"/>'
+            + snow("M104 112 C 132 100, 160 100, 188 82 M104 128 C 136 128, 164 134, 190 134 M104 144 C 132 156, 160 168, 188 186", 10, fill=False)
+        ),
+    ),
     "aurore": dict(
         name="Aurore",
         tagline="A Switch-like interface for your app, on every screen",
@@ -267,6 +277,11 @@ def _playshelf(ink: str, t: int) -> str:
             f'<path d="M76 98 L 76 72 M100 98 L 100 82 M150 98 L 150 68 M86 162 L 86 132 M134 162 L 134 140 M160 162 L 160 130" stroke="{ink}" stroke-width="{16 + t}" stroke-linecap="round"/>')
 
 
+def _sillage(ink: str, t: int) -> str:
+    return (f'<circle cx="84" cy="128" r="{14 + t // 2}" fill="{ink}"/>'
+            f'<path d="M108 116 C 136 104, 164 104, 190 84 M108 132 C 140 132, 168 138, 192 138 M108 148 C 136 160, 164 172, 190 190" fill="none" stroke="{ink}" stroke-width="{12 + t}" stroke-linecap="round"/>')
+
+
 def _aurore(ink: str, t: int) -> str:
     return (f'<path d="M40 150 C 80 132, 120 150, 150 128 S 196 100, 216 104" fill="none" stroke="{ink}" stroke-width="{10 + t}" stroke-linecap="round"/>'
             f'<path d="M40 216 L 40 200 L 84 164 L 106 184 L 140 146 L 186 192 L 216 172 L 216 216 Z" fill="{ink}"/>')
@@ -287,6 +302,7 @@ def _atlas(ink: str, t: int) -> str:
 SMALL = {
     "playguard": (SHIELD, _playguard, 'transform="translate(128 130) scale(1.3) translate(-128 -130)"'),
     "playshelf": (SQUARE, _playshelf, ""),
+    "sillage": (SQUARE, _sillage, ""),
     "aurore": (None, _aurore, ""),
     "ha": (HOUSE, _ha, ""),
     "atlas": (SQUARE, _atlas, ""),
