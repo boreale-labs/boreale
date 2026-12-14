@@ -96,9 +96,9 @@ PROJECTS: dict[str, dict] = {
         features="Scan · Preview · Quarantine · Undo",
         frame=SQUARE, line=HIGH, mountains=False, scale=0.8,
         glyph=(
-            snow("M96 66 L 142 66 L 164 88 L 164 190 Q 164 196 158 196 L 98 196 Q 92 196 92 190 L 92 72 Q 92 66 96 66 Z", 10, fill=False)
+            snow("M96 66 L 142 66 L 164 88 L 164 136 M92 136 L 92 72 Q 92 66 96 66", 10, fill=False)
             + snow("M108 82 L 108 96 M122 82 L 122 96 M136 82 L 136 96", 7, fill=False)
-            + snow("M106 136 C 118 122, 130 150, 142 136 S 150 132, 152 134 M106 164 C 118 150, 130 178, 142 164 S 150 160, 152 162", 8, fill=False)
+            + snow("M99 158 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M119.5 170 a4.5 4.5 0 1 0 9.0 0 a4.5 4.5 0 1 0 -9.0 0 Z M141 156 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M110.5 188 a3.5 3.5 0 1 0 7.0 0 a3.5 3.5 0 1 0 -7.0 0 Z M136 184 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 Z M161 170 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 Z")
         ),
     ),
     "aurore": dict(
@@ -279,8 +279,9 @@ def _playshelf(ink: str, t: int) -> str:
 
 
 def _sillage(ink: str, t: int) -> str:
-    return (f'<path d="M96 66 L 142 66 L 164 88 L 164 190 Q 164 196 158 196 L 98 196 Q 92 196 92 190 L 92 72 Q 92 66 96 66 Z" fill="none" stroke="{ink}" stroke-width="{10 + t}" stroke-linejoin="round"/>'
-            f'<path d="M104 140 C 118 124, 130 156, 144 140 S 150 136, 154 138" fill="none" stroke="{ink}" stroke-width="{10 + t}" stroke-linecap="round"/>')
+    dots = "M99 158 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M119.5 170 a4.5 4.5 0 1 0 9.0 0 a4.5 4.5 0 1 0 -9.0 0 Z M141 156 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M110.5 188 a3.5 3.5 0 1 0 7.0 0 a3.5 3.5 0 1 0 -7.0 0 Z M136 184 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 Z M161 170 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 Z"
+    return (f'<path d="M96 66 L 142 66 L 164 88 L 164 136 M92 136 L 92 72 Q 92 66 96 66" fill="none" stroke="{ink}" stroke-width="{10 + t}" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="{dots}" fill="{ink}"/>')
 
 
 def _aurore(ink: str, t: int) -> str:
