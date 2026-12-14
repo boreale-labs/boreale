@@ -90,6 +90,17 @@ PROJECTS: dict[str, dict] = {
             '<path d="M52 118 L 204 118 M52 182 L 204 182" stroke="url(#i-colour)" stroke-width="7" stroke-linecap="round"/>'
         ),
     ),
+    "sillage": dict(
+        name="Sillage", console=0.62,
+        tagline="Tidy your Switch SD card",
+        features="Scan · Preview · Quarantine · Undo",
+        frame=SQUARE, line=HIGH, mountains=False, scale=0.8,
+        glyph=(
+            snow("M96 66 L 142 66 L 164 88 L 164 190 Q 164 196 158 196 L 98 196 Q 92 196 92 190 L 92 72 Q 92 66 96 66 Z", 10, fill=False)
+            + snow("M108 82 L 108 96 M122 82 L 122 96 M136 82 L 136 96", 7, fill=False)
+            + snow("M106 136 C 118 122, 130 150, 142 136 S 150 132, 152 134 M106 164 C 118 150, 130 178, 142 164 S 150 160, 152 162", 8, fill=False)
+        ),
+    ),
     "aurore": dict(
         name="Aurore",
         tagline="A Switch-like interface for your app, on every screen",
@@ -267,6 +278,11 @@ def _playshelf(ink: str, t: int) -> str:
             f'<path d="M76 98 L 76 72 M100 98 L 100 82 M150 98 L 150 68 M86 162 L 86 132 M134 162 L 134 140 M160 162 L 160 130" stroke="{ink}" stroke-width="{16 + t}" stroke-linecap="round"/>')
 
 
+def _sillage(ink: str, t: int) -> str:
+    return (f'<path d="M96 66 L 142 66 L 164 88 L 164 190 Q 164 196 158 196 L 98 196 Q 92 196 92 190 L 92 72 Q 92 66 96 66 Z" fill="none" stroke="{ink}" stroke-width="{10 + t}" stroke-linejoin="round"/>'
+            f'<path d="M104 140 C 118 124, 130 156, 144 140 S 150 136, 154 138" fill="none" stroke="{ink}" stroke-width="{10 + t}" stroke-linecap="round"/>')
+
+
 def _aurore(ink: str, t: int) -> str:
     return (f'<path d="M40 150 C 80 132, 120 150, 150 128 S 196 100, 216 104" fill="none" stroke="{ink}" stroke-width="{10 + t}" stroke-linecap="round"/>'
             f'<path d="M40 216 L 40 200 L 84 164 L 106 184 L 140 146 L 186 192 L 216 172 L 216 216 Z" fill="{ink}"/>')
@@ -287,6 +303,7 @@ def _atlas(ink: str, t: int) -> str:
 SMALL = {
     "playguard": (SHIELD, _playguard, 'transform="translate(128 130) scale(1.3) translate(-128 -130)"'),
     "playshelf": (SQUARE, _playshelf, ""),
+    "sillage": (SQUARE, _sillage, ""),
     "aurore": (None, _aurore, ""),
     "ha": (HOUSE, _ha, ""),
     "atlas": (SQUARE, _atlas, ""),

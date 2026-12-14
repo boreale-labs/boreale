@@ -72,6 +72,17 @@ TARGETS: dict[str, dict[str, str]] = {
         ".github/readme/social-preview.png": "playshelf/png/social-preview.png",
         ".github/readme/banner.png": "playshelf/png/banner.png",
     },
+    "Sillage": {
+        "branding/icon.svg": "sillage/icon.svg",
+        "branding/mark.svg": "sillage/mark.svg",
+        "icon.jpg": "sillage/png/icon-256.jpg",
+        "images/apple-touch-icon.png": "sillage/png/apple-touch-icon.png",
+        "images/favicon.ico": "sillage/png/favicon.ico",
+        "images/icon-192.png": "sillage/png/icon-192.png",
+        "images/icon-512.png": "sillage/png/icon-512.png",
+        ".github/readme/social-preview.png": "sillage/png/social-preview.png",
+        ".github/readme/banner.png": "sillage/png/banner.png",
+    },
     "Aurore": {
         ".github/branding/icon.svg": "aurore/icon.svg",
         ".github/branding/mark.svg": "aurore/mark.svg",
