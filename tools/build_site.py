@@ -65,7 +65,7 @@ OWNER = "JigSawFr"  # the maintainer's profile and name
 ORG = "boreale-labs"  # the organisation that owns the repositories
 RELEASES_SHOWN = 5
 # versions.json's schema: {"schema": 1, "projects": {project: "vX"}}, read by
-# PlayGuard's, PlayShelf's and Aurore's builds (versions_of()), which also read
+# PlayGuard's, Pulka's and Aurore's builds (versions_of()), which also read
 # the flat {project: "vX"} of before.
 VERSIONS_SCHEMA = 1
 SUPPORT = support.read(SITE / "data" / "support.json")  # support/'s goal and devices, by hand
@@ -76,7 +76,7 @@ SUMMARY_LENGTH = 280  # a release's lede, at most (feed.atom, the home page)
 PROJECTS = {
     "playguard": {"name": "PlayGuard", "repo": "PlayGuard", "site": "https://guard.boreale.dev/",
                   "try": "https://guard.boreale.dev/simulator/"},
-    "playshelf": {"name": "PlayShelf", "repo": "PlayShelf", "site": "https://shelf.boreale.dev/",
+    "pulka": {"name": "Pulka", "repo": "Pulka", "site": "https://shelf.boreale.dev/",
                   "try": "https://shelf.boreale.dev/simulator/"},
     "aurore": {"name": "Aurore", "repo": "Aurore", "site": "https://aurore.boreale.dev/",
                "try": "https://aurore.boreale.dev/demo/"},
@@ -105,7 +105,7 @@ PAGES = {"": "home.html", "support/": "support.html", "how/": "how.html", "legal
 # Each project's releases, with its own social image: news/<project>/.
 PAGES.update({f"news/{key}/": "news.html" for key in PROJECTS})
 
-# Atlas, the open data PlayShelf reads (https://github.com/boreale-labs/Atlas),
+# Atlas, the open data Pulka reads (https://github.com/boreale-labs/Atlas),
 # and Lantern, the protocol between library servers and console homebrews
 # (https://github.com/boreale-labs/lantern): their own sites, each language in
 # the same folder as here, under the home page's projects ("open data and

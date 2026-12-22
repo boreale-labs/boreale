@@ -10,18 +10,18 @@
 [![Brand](https://github.com/boreale-labs/boreale/actions/workflows/brand.yml/badge.svg)](https://github.com/boreale-labs/boreale/actions/workflows/brand.yml)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
 
-**[boreale.dev](https://boreale.dev/?utm_source=github&utm_medium=readme)** · **[PlayGuard](https://github.com/boreale-labs/PlayGuard)** · **[PlayShelf](https://github.com/boreale-labs/PlayShelf)** · **[Aurore](https://github.com/boreale-labs/Aurore)** · **[Documentation](site/README.md)**
+**[boreale.dev](https://boreale.dev/?utm_source=github&utm_medium=readme)** · **[PlayGuard](https://github.com/boreale-labs/PlayGuard)** · **[Pulka](https://github.com/boreale-labs/Pulka)** · **[Aurore](https://github.com/boreale-labs/Aurore)** · **[Documentation](site/README.md)**
 
 </div>
 
 ---
 
-Boréale is the home of a few open-source projects for the Nintendo Switch: **PlayGuard** (parental controls on the console), **PlayShelf** (your game library on the console, coming soon) and **Aurore** (the borealis fork both are built with). The name closes a line that was already in the code: borealis, then Aurore, then Boréale.
+Boréale is the home of a few open-source projects for the Nintendo Switch: **PlayGuard** (parental controls on the console), **Pulka** (your game library on the console, coming soon) and **Aurore** (the borealis fork both are built with). The name closes a line that was already in the code: borealis, then Aurore, then Boréale.
 
 This repository holds:
 
 - **[`branding/`](branding/README.md)**: every project's mark, icon, wordmarks, README banner and social preview from one set of templates, the colours, the type and the tone, as SVG and PNG.
-- **[`site/`](site/README.md)**: the website at [boreale.dev](https://boreale.dev/?utm_source=github&utm_medium=readme), in the consoles' fifteen languages. The projects' sites are its sub-domains: [guard.boreale.dev](https://guard.boreale.dev/?utm_source=github&utm_medium=readme) (PlayGuard), [shelf.boreale.dev](https://shelf.boreale.dev/?utm_source=github&utm_medium=readme) (PlayShelf) and [aurore.boreale.dev](https://aurore.boreale.dev/?utm_source=github&utm_medium=readme) (Aurore).
+- **[`site/`](site/README.md)**: the website at [boreale.dev](https://boreale.dev/?utm_source=github&utm_medium=readme), in the consoles' fifteen languages. The projects' sites are its sub-domains: [guard.boreale.dev](https://guard.boreale.dev/?utm_source=github&utm_medium=readme) (PlayGuard), [shelf.boreale.dev](https://shelf.boreale.dev/?utm_source=github&utm_medium=readme) (Pulka) and [aurore.boreale.dev](https://aurore.boreale.dev/?utm_source=github&utm_medium=readme) (Aurore).
 
 ## 🤝 Contributing
 
@@ -56,6 +56,6 @@ Nothing on the site calls an AI service. More on [boreale.dev](https://boreale.d
 
 ## 📜 License and credits
 
-The code and the pages: **GPLv3**, as PlayGuard, PlayShelf and Aurore (see [`LICENSE`](LICENSE)). The fonts (`library/boreale-site/assets/fonts/`, served with the site) are under the **SIL Open Font License** (their `OFL-*.txt`), except the language menu's flags (`twemoji-flags.woff2`, cut out of Twemoji's): **CC-BY 4.0** (`LICENSE-twemoji-flags.txt`). The marks and the names Boréale, PlayGuard, PlayShelf and Aurore identify these projects: use them to point to the projects, not for your own.
+The code and the pages: **GPLv3**, as PlayGuard, Pulka and Aurore (see [`LICENSE`](LICENSE)). The fonts (`library/boreale-site/assets/fonts/`, served with the site) are under the **SIL Open Font License** (their `OFL-*.txt`), except the language menu's flags (`twemoji-flags.woff2`, cut out of Twemoji's): **CC-BY 4.0** (`LICENSE-twemoji-flags.txt`). The marks and the names Boréale, PlayGuard, Pulka and Aurore identify these projects: use them to point to the projects, not for your own.
 
 <sub>Not affiliated with or endorsed by Nintendo. Nintendo Switch is a trademark of Nintendo.</sub>

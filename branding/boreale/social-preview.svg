@@ -53,6 +53,6 @@
   <text x="640" y="400" text-anchor="middle" font-family="Sora" font-weight="700" font-size="104" letter-spacing="-2.5" fill="#E8EEF7">Boréale</text>
   <rect x="580" y="424" width="120" height="5" rx="2.5" fill="url(#s-word)"/>
   <text x="640" y="484" text-anchor="middle" font-family="Sora" font-size="30" fill="#A9B6CC">Homebrew for the long nights</text>
-  <text x="640" y="548" text-anchor="middle" font-family="Sora" font-size="22" fill="#6F7E99">PlayGuard · PlayShelf · Aurore · Atlas · Lantern · Boréale for HA</text>
+  <text x="640" y="548" text-anchor="middle" font-family="Sora" font-size="22" fill="#6F7E99">PlayGuard · Pulka · Aurore · Atlas · Lantern · Boréale for HA</text>
   
 </svg>

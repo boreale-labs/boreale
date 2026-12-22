@@ -24,7 +24,7 @@ BRANDING = ROOT / "branding"
 
 # The sites' menus show the products, Lantern, its SDK and its Bridge, not the
 # tools inside them (kit, link).
-PROJECTS = ("boreale", "playguard", "playshelf", "aurore", "ha", "atlas", "lantern", "sdk", "bridge")
+PROJECTS = ("boreale", "playguard", "pulka", "aurore", "ha", "atlas", "lantern", "sdk", "bridge")
 
 # The site icons every site serves from its assets.
 def site_icons(project: str, assets: str) -> dict[str, str]:
@@ -58,19 +58,6 @@ TARGETS: dict[str, dict[str, str]] = {
         "images/icon-512.png": "playguard/png/icon-512.png",
         "images/social-preview.png": "playguard/png/social-preview.png",
         ".github/readme/banner.png": "playguard/png/banner.png",
-    },
-    "PlayShelf": {
-        "branding/icon.svg": "playshelf/icon.svg",
-        "branding/mark.svg": "playshelf/mark.svg",
-        "icon.jpg": "playshelf/png/icon-256.jpg",
-        "resources/img/wordmark.png": "playshelf/png/wordmark.png",
-        "resources/img/wordmark-light.png": "playshelf/png/wordmark-light.png",
-        "images/apple-touch-icon.png": "playshelf/png/apple-touch-icon.png",
-        "images/favicon.ico": "playshelf/png/favicon.ico",
-        "images/icon-192.png": "playshelf/png/icon-192.png",
-        "images/icon-512.png": "playshelf/png/icon-512.png",
-        ".github/readme/social-preview.png": "playshelf/png/social-preview.png",
-        ".github/readme/banner.png": "playshelf/png/banner.png",
     },
     "Pulka": {
         "branding/icon.svg": "pulka/icon.svg",

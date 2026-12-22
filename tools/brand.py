@@ -81,7 +81,7 @@ PROJECTS: dict[str, dict] = {
     "boreale": dict(
         name="Boréale",
         tagline="Homebrew for the long nights",
-        features="PlayGuard · PlayShelf · Aurore · Atlas · Lantern · Boréale for HA",
+        features="PlayGuard · Pulka · Aurore · Atlas · Lantern · Boréale for HA",
         frame=CIRCLE, line=LOW, mountains=True,
         glyph=snow("M128 64 C 132 90, 138 96, 160 100 C 138 104, 132 110, 128 136 C 124 110, 118 104, 96 100 C 118 96, 124 90, 128 64 Z"),
     ),
@@ -92,21 +92,6 @@ PROJECTS: dict[str, dict] = {
         frame=SHIELD, line=LOW, mountains=True,
         glyph=snow("M107.84 102 L 154.88 130 L 107.84 158 Z", 8),
     ),
-    "playshelf": dict(
-        name="PlayShelf", console=0.62,
-        tagline="Your game library, on the console",
-        features="Browse · Install · Pause and resume · Your own server",
-        frame=SQUARE, line=HIGH, mountains=False, glow=False,
-        glyph=(
-            f'<g fill="#0A1020" stroke="#2A3F66" stroke-width="2">'
-            '<rect x="62" y="74" width="26" height="40" rx="5"/><rect x="94" y="84" width="22" height="30" rx="5"/>'
-            '<rect x="150" y="70" width="28" height="44" rx="5"/><rect x="70" y="134" width="30" height="44" rx="5"/>'
-            '<rect x="126" y="142" width="22" height="36" rx="5"/><rect x="154" y="132" width="26" height="46" rx="5"/></g>'
-            '<path d="M52 118 L 204 118 M52 182 L 204 182" stroke="url(#i-colour)" stroke-width="9" stroke-linecap="round" filter="url(#i-line-glow)" opacity="0.8"/>'
-            '<path d="M52 118 L 204 118 M52 182 L 204 182" stroke="url(#i-colour)" stroke-width="7" stroke-linecap="round"/>'
-        ),
-    ),
-    # PlayShelf's next name: its kit comes first, PlayShelf's stays until the app is renamed.
     "pulka": dict(
         name="Pulka", console=0.62,
         tagline="Your game library, on the console",
@@ -192,7 +177,7 @@ PROJECTS: dict[str, dict] = {
     "kit": dict(
         name="boreale-kit", tool=True,
         tagline="The C++23 library the Boréale apps share",
-        features="Inside PlayGuard and PlayShelf · Network · Updates · Logs · Diagnostics · Shared screens",
+        features="Inside PlayGuard and Pulka · Network · Updates · Logs · Diagnostics · Shared screens",
         frame=SQUARE, line=HIGH, mountains=False, scale=0.8,
         glyph=(
             snow("M128 76 L 184 104 L 128 132 L 72 104 Z", 10)
@@ -202,7 +187,7 @@ PROJECTS: dict[str, dict] = {
     "link": dict(
         name="boreale-link", tool=True,
         tagline="The remote link the Boréale homebrews share",
-        features="Inside PlayGuard and PlayShelf · MQTT 5.0 · TLS · JSON · C, no allocation",
+        features="Inside PlayGuard and Pulka · MQTT 5.0 · TLS · JSON · C, no allocation",
         frame=SQUARE, line=HIGH, mountains=False, scale=0.8,
         glyph=(
             f'<g transform="rotate(-45 128 128)" fill="none" stroke="{SNOW}" stroke-width="12">'
@@ -297,11 +282,6 @@ def _playguard(ink: str, t: int) -> str:
     return f'<path d="M108 98 L 156 130 L 108 162 Z" fill="{ink}" stroke="{ink}" stroke-width="{10 + t}" stroke-linejoin="round"/>'
 
 
-def _playshelf(ink: str, t: int) -> str:
-    return (f'<path d="M68 112 L 188 112 M68 176 L 188 176" stroke="{ink}" stroke-width="{14 + t}" stroke-linecap="round"/>'
-            f'<path d="M76 98 L 76 72 M100 98 L 100 82 M150 98 L 150 68 M86 162 L 86 132 M134 162 L 134 140 M160 162 L 160 130" stroke="{ink}" stroke-width="{16 + t}" stroke-linecap="round"/>')
-
-
 def _pulka(ink: str, t: int) -> str:
     return pulka(ink, ink, t)
 
@@ -331,7 +311,6 @@ def _atlas(ink: str, t: int) -> str:
 # a transform for the drawing and the frame together.
 SMALL = {
     "playguard": (SHIELD, _playguard, 'transform="translate(128 130) scale(1.3) translate(-128 -130)"'),
-    "playshelf": (SQUARE, _playshelf, ""),
     "pulka": (SQUARE, _pulka, ""),
     "sillage": (SQUARE, _sillage, ""),
     "aurore": (None, _aurore, ""),
@@ -363,7 +342,7 @@ def mark_small(key: str) -> str:
   <defs><linearGradient id="colour" x1="0" y1="0" x2="1" y2="1">{DIAGONAL}</linearGradient>{pane}</defs>
   <g {transform}>
   {_frame(key, NIGHT, "url(#colour)", 26)}
-  {_clip(key, draw(SNOW, 0 if key == "playshelf" else 5))}
+  {_clip(key, draw(SNOW, 5))}
   </g>
 </svg>
 """
