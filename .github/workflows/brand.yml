@@ -5,8 +5,7 @@ name: brand
 # of the kit is compared with it by hand: tools/sync_branding.py --check
 # <checkout>.
 on:
-  pull_request:
-    paths: [ "branding/**", "tools/**", ".github/workflows/brand.yml" ]
+  pull_request:   # every one: `written` is required on main, and a run that never starts would block the merge
   push:
     branches: [ main ]
     paths: [ "branding/**", "tools/**" ]
