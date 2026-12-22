@@ -52,6 +52,22 @@ def snow(d: str, width: float = 0, fill: bool = True, extra: str = "") -> str:
     return f'<path d="{d}" fill="{f}"{s}{extra}/>'
 
 
+# Pulka's drawing: two game cases, the first with the play sign cut out of it,
+# the second leaning on it, over a sled with its nose turned up.
+PULKA_CASE = (
+    "M77 76 L 113 76 Q 122 76 122 85 L 122 143 Q 122 152 113 152 L 77 152 Q 68 152 68 143 L 68 85 Q 68 76 77 76 Z "
+    "M84.6 102.5 Q 84.6 97.5 89 100 L 109.5 111.6 Q 113.5 114 109.5 116.4 L 89 128 Q 84.6 130.5 84.6 125.5 Z"
+)
+PULKA_SLED = "M64 168 L 148 168 C 178 168, 190 150, 190 120"
+
+
+def pulka(ink: str, sled: str, t: int = 0) -> str:
+    """Pulka's drawing: the cases in one ink, the sled in another, t the weight added to the sled."""
+    return (f'<path d="{PULKA_CASE}" fill="{ink}" fill-rule="evenodd"/>'
+            f'<rect x="130" y="92" width="24" height="60" rx="6" transform="rotate(-14 130 152) translate(5 -1)" fill="{ink}"/>'
+            f'<path d="{PULKA_SLED}" fill="none" stroke="{sled}" stroke-width="{15 + t}" stroke-linecap="round"/>')
+
+
 # Each project: its name, its wordmark, what it does (the banner's line, the
 # social preview's), what it has (the social preview's last line), and its
 # icon: the frame, the aurora's line, the mountains or not, the drawing in snow
@@ -89,6 +105,14 @@ PROJECTS: dict[str, dict] = {
             '<path d="M52 118 L 204 118 M52 182 L 204 182" stroke="url(#i-colour)" stroke-width="9" stroke-linecap="round" filter="url(#i-line-glow)" opacity="0.8"/>'
             '<path d="M52 118 L 204 118 M52 182 L 204 182" stroke="url(#i-colour)" stroke-width="7" stroke-linecap="round"/>'
         ),
+    ),
+    # PlayShelf's next name: its kit comes first, PlayShelf's stays until the app is renamed.
+    "pulka": dict(
+        name="Pulka", console=0.62,
+        tagline="Your game library, on the console",
+        features="Browse · Install · Pause and resume · Your own server",
+        frame=SQUARE, line=HIGH, mountains=False, scale=0.86,
+        glyph=pulka(SNOW, "url(#i-colour)"),
     ),
     "sillage": dict(
         name="Sillage", console=0.62,
@@ -278,6 +302,10 @@ def _playshelf(ink: str, t: int) -> str:
             f'<path d="M76 98 L 76 72 M100 98 L 100 82 M150 98 L 150 68 M86 162 L 86 132 M134 162 L 134 140 M160 162 L 160 130" stroke="{ink}" stroke-width="{16 + t}" stroke-linecap="round"/>')
 
 
+def _pulka(ink: str, t: int) -> str:
+    return pulka(ink, ink, t)
+
+
 def _sillage(ink: str, t: int) -> str:
     dots = "M99 158 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M119.5 170 a4.5 4.5 0 1 0 9.0 0 a4.5 4.5 0 1 0 -9.0 0 Z M141 156 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M110.5 188 a3.5 3.5 0 1 0 7.0 0 a3.5 3.5 0 1 0 -7.0 0 Z M136 184 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 Z M161 170 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 Z"
     return (f'<path d="M96 66 L 142 66 L 164 88 L 164 136 M92 136 L 92 72 Q 92 66 96 66" fill="none" stroke="{ink}" stroke-width="{10 + t}" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -304,6 +332,7 @@ def _atlas(ink: str, t: int) -> str:
 SMALL = {
     "playguard": (SHIELD, _playguard, 'transform="translate(128 130) scale(1.3) translate(-128 -130)"'),
     "playshelf": (SQUARE, _playshelf, ""),
+    "pulka": (SQUARE, _pulka, ""),
     "sillage": (SQUARE, _sillage, ""),
     "aurore": (None, _aurore, ""),
     "ha": (HOUSE, _ha, ""),

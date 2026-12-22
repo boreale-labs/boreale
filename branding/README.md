@@ -6,7 +6,7 @@ The look shared by Boréale and its projects, kept here once: every project's ma
 
 Every mark follows one rule, set by PlayGuard's and PlayShelf's: **a frame in the aurora's colours around the night, one drawing in snow inside**.
 
-One folder per product: `boreale`, `playguard`, `playshelf`, `aurore`, `ha` (Boréale for Home Assistant), `atlas`, `sillage`. Each holds the same files:
+One folder per product: `boreale`, `playguard`, `playshelf`, `pulka` (PlayShelf's next name: its kit is ready, PlayShelf's stays until the app is renamed), `aurore`, `ha` (Boréale for Home Assistant), `atlas`, `sillage`. Each holds the same files:
 
 | File | What | Where |
 |---|---|---|
@@ -14,7 +14,7 @@ One folder per product: `boreale`, `playguard`, `playshelf`, `aurore`, `ha` (Bor
 | `mark-small.svg` | The mark under 24 px: a heavier frame and drawing, no aurora | Favicons (`favicon.ico` is drawn from it) |
 | `mark-mono-white.svg`, `mark-mono-black.svg` | The mark in one ink, the night left empty | What prints or engraves one colour; Android's themed icon; Home Assistant's monochrome icons |
 | `icon.svg` | The mark's frame around a night sky: the aurora's curtain and line, the mountains for some, the drawing in snow with a soft glow. Full-bleed | App, store and touch icons; the console's where there is no `icon-console.svg`, the social preview |
-| `icon-console.svg` | Switch homebrews only (PlayGuard, PlayShelf): the night sky and the aurora over the whole square, the mark lifted by a shadow, the name in Sora 700 beneath, as the console's other homebrews show theirs. Full-bleed | The HOME menu icon (`png/icon-256.jpg`, the repository's `icon.jpg`) |
+| `icon-console.svg` | Switch homebrews only (PlayGuard, PlayShelf, Pulka, Sillage): the night sky and the aurora over the whole square, the mark lifted by a shadow, the name in Sora 700 beneath, as the console's other homebrews show theirs. Full-bleed | The HOME menu icon (`png/icon-256.jpg`, the repository's `icon.jpg`) |
 | `wordmark.svg`, `wordmark-light.svg` | The name in Sora 700, underlined by the aurora, in snow or in night | Loading screens, on the night, on light grounds |
 | `banner.svg` | The night, the aurora, the mark, the name, what it does, "by Boréale" in a pill ("part of Boréale" for a tool) | The README's top |
 | `social-preview.svg` | The aurora's curtain, the icon, the name, what it does, what it has, "by Boréale" | GitHub's social preview (Settings › General), the site's `og:image` |
