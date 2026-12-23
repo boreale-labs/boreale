@@ -1,223 +1,195 @@
-/* boreale.dev (site/README.md): the night, an aurora once at the top, the
-   projects as cards. One dark look: the brand stands on the night
-   (branding/README.md). The brand's colours and fonts, the language menu and
-   the menu of Boréale's sites are boreale-site's (boreale.css), and so is the
-   page chrome (chrome.css, README.md "The page chrome"): the reset, the sky,
-   the header, the buttons, the sections' rhythm, the card and the footer.
-   Both are loaded first; what is left here is the site's own. */
-/* Headings: a long word (German's, Russian's) hyphenated where the browser
-   can, else broken rather than wider than a phone. The chrome has h1-h3. */
-h1, h2, h3, h4 { line-height: 1.12; hyphens: auto; overflow-wrap: break-word; }
-h4 { font-family: var(--display); }
+/* boreale.dev (site/README.md): what is this site's own. The colours of both
+   themes, the sky, the header, the footer and the pieces a page is made of are
+   boreale-site's landscape (landscape.css, its docs/design.md), loaded first. */
 
-.hero { padding-block: clamp(56px, 11vw, 128px) clamp(40px, 7vw, 80px); display: grid; gap: 22px; }
-.hero h1 { font-weight: 600; font-size: clamp(2.5rem, 7.5vw, 5rem); letter-spacing: -0.035em; max-width: 13ch; }
-.hero h1 em { font-style: normal; background: var(--aurora-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-/* Chinese, Japanese and Korean: their letters are a square em, not a ch
-   wide. Line breaks as each script wants them (PlayGuard's rules, which the
-   chrome applies to its own parts): Japanese between phrases, never inside a
-   word (headings and short lines; the browsers without it break as before),
-   Chinese with its titles kept whole between their spaces, punctuation and
-   <wbr> (the catalogs'), broken elsewhere only when a run is wider than its
-   line. */
-:lang(ja) .hero h1, :lang(ko) .hero h1, :lang(zh) .hero h1 { max-width: 11em; }
-:lang(ja) :is(h4, .lede, .section-head p, .kind, .state, .project p, .other p, .promise p, .hardware p, .links a, .releases a, .sites small, .soon, .lost p) { word-break: auto-phrase; }
-:is(:lang(zh-Hans), :lang(zh-Hant)) h4 { word-break: keep-all; overflow-wrap: anywhere; }
-.hero .lede { color: var(--mist); font-size: clamp(1.0625rem, 2.2vw, 1.25rem); max-width: 52ch; }
-.hero .actions { margin-top: 8px; }
+/* ---- The village (tools/village.py): a place for each project. */
+.village { --scene-rise: 0.32; }
+.v-line, .v-post, .v-hull, .v-link { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.v-line { stroke: var(--build); stroke-width: 3.5; }
+.v-post { stroke: var(--build); stroke-width: 7; }
+.v-hull { stroke: var(--build); stroke-width: 11; }
+.v-link { stroke: var(--v-star); stroke-width: 1.5; opacity: 0.4; }
+.v-star { fill: var(--v-star); }
+:root { --v-star: #dbe9ff; }
+@media (prefers-color-scheme: light) { :root { --v-star: #3a5688; } }
+.lit { opacity: 0; transition: opacity 0.3s; }
+.at-atlas .v-link, .at-aurore .v-link { transition: opacity 0.3s; }
+/* A narrower screen cuts the sky's two: it goes without them. */
+@media (max-width: 999.98px) { .at-atlas, .at-aurore { display: none; } }
 
-.projects { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-@media (min-width: 1000px) { .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-/* Each card's parts on the rows it shares with the others (subgrid): the
-   captures, the names, the texts and the links at the same height. */
-.project {
-  display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 16px; padding: 26px; border-radius: 20px;
+/* The names, on the water under their place: links over the drawing, in its
+   own proportions. Where part of the village is out of the screen, the list
+   under it does without them. */
+.places { display: none; }
+@media (min-width: 1000px) {
+  .places { display: block; position: absolute; z-index: 1; bottom: 0; left: 50%; height: var(--scene-h); aspect-ratio: 1440 / 660; transform: translateX(-50%); pointer-events: none; }
+  .places ul { margin: 0; padding: 0; list-style: none; }
+  .places li { position: absolute; translate: -50% 0; }
+  .places a { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-radius: 18px; color: var(--text); text-align: center; text-decoration: none; pointer-events: auto; }
+  .places strong { padding: 4px 12px; border-radius: 999px; font: 600 15px/1.4 var(--body); white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
+  .places small { position: absolute; top: calc(100% + 6px); width: max-content; max-width: 220px; font-size: 14px; line-height: 1.4; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+  .places a:is(:hover, :focus-visible) strong { background: var(--action); color: var(--action-text); }
+  .places a:is(:hover, :focus-visible) small { opacity: 1; }
+  .to-bridge { left: 14.93%; top: 59%; width: 24%; height: 24%; }
+  .to-lantern { left: 29.86%; top: 52%; width: 8%; height: 31%; }
+  .to-playguard { left: 43.06%; top: 49%; width: 13.5%; height: 34%; }
+  .to-pulka { left: 55.5%; top: 60%; width: 10%; height: 23%; }
+  .to-ha { left: 69.44%; top: 50%; width: 13.5%; height: 33%; }
+  .to-sdk { left: 85.07%; top: 52%; width: 13.5%; height: 31%; }
+  .to-atlas { left: 14.93%; top: 9%; width: 15%; height: 24%; }
+  .to-aurore { left: 85.35%; top: 9%; width: 15%; height: 24%; }
 }
-.project .shot {
-  display: block; width: 100%; min-width: 0; height: auto; aspect-ratio: 16 / 9; border-radius: 10px;
-  border: 1px solid var(--night-line); background: var(--abyss);
-}
-.project .head { display: flex; align-items: flex-start; gap: 14px; }
-.project .head > div { padding-top: 6px; }
-.project .head img { width: 60px; height: 60px; flex: none; }
-/* Between a phone and three cards in a row: each card on its own row, its
-   capture beside the rest. */
-@media (min-width: 641px) and (max-width: 999px) {
-  .project { grid-row: auto; grid-template-rows: auto auto 1fr; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 26px; }
-  .project .shot { grid-row: 1 / -1; align-self: start; }
-}
-.project h3 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
-.project h3 a { color: var(--snow); text-decoration: none; }
-.project h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
-.project .kind { display: block; margin-top: 2px; font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; color: var(--mist); }
-.project p { color: var(--mist); font-size: 1rem; }
-/* The state over the links, the same in each card, at the card's foot. */
-.project .foot { display: grid; justify-items: start; gap: 10px; align-self: end; }
-/* Above the card's link (h3 a::after), which covers the whole card. */
-.project .links { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.9375rem; }
-.project .links a { display: inline-flex; align-items: center; min-height: 32px; }
-.project .state, .hardware .state, .other .state {
-  justify-self: start; font-family: var(--mono); font-size: 0.75rem; border-radius: 99px; padding: 3px 10px;
-  border: 1px solid var(--night-line); color: var(--mist);
-}
-.project .state.live, .hardware .state.live, .other .state.live { background: var(--aurora); border-color: transparent; color: var(--abyss); font-weight: 500; }
-
-.project .version { color: var(--aurora); }
-
-/* Under the projects, lighter: the open data and protocols (Atlas,
-   Lantern), each a card without a capture, two in a row on a wide screen. */
-.open { margin-top: 40px; }
-.open-title { margin-bottom: 16px; font-family: var(--mono); font-size: 0.8125rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mist); }
-.others { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-@media (min-width: 800px) { .others { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.other {
-  display: grid; grid-template-rows: auto 1fr auto; gap: 12px; padding: 20px;
-  border: 1px solid var(--night-line); border-radius: 16px; background: rgb(14 26 51 / 0.45);
-}
-.other .head { display: flex; align-items: center; gap: 12px; }
-.other .head img { width: 44px; height: 44px; flex: none; }
-.other h4 { font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.015em; }
-.other h4 a { color: var(--snow); text-decoration: none; }
-.other h4 a:hover { color: var(--aurora); }
-.other .kind { display: block; font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; color: var(--mist); }
-.other p { color: var(--mist); font-size: 0.9375rem; }
-.other .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.other .links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.9375rem; }
-.other .links a { display: inline-flex; align-items: center; min-height: 32px; }
-
-.feed { margin-top: 16px; font-size: 0.9375rem; }
-
-.ground { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 28px 36px; }
-.ground div { display: grid; gap: 6px; align-content: start; }
-.ground h3 { font-size: 1.125rem; font-weight: 600; }
-.ground p { color: var(--mist); font-size: 1rem; }
-
-.promise { border: 1px solid var(--night-line); border-radius: var(--radius); padding: clamp(22px, 4vw, 36px); display: grid; gap: 10px; background: linear-gradient(180deg, rgba(14, 26, 51, 0.7), rgba(14, 26, 51, 0.2)); }
-.promise h2 { font-size: clamp(1.375rem, 3vw, 1.75rem); font-weight: 600; letter-spacing: -0.02em; }
-.promise p { color: var(--mist); max-width: 68ch; }
-
-.lost { padding-block: clamp(64px, 12vw, 140px); display: grid; gap: 18px; justify-items: start; }
-.lost h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 600; letter-spacing: -0.03em; }
-.lost p { color: var(--mist); max-width: 50ch; }
-
-/* A page of text (legal/): one column, readable lines. */
-.prose { padding-block: clamp(48px, 8vw, 96px); }
-.prose > * { max-width: 68ch; }
-.prose h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 600; letter-spacing: -0.03em; }
-.prose .lede { color: var(--mist); font-size: 1.125rem; margin-top: 14px; }
-.prose .translation { font-size: 0.9375rem; margin-top: 10px; }
-.prose section { padding-block: 40px 0; display: grid; gap: 14px; }
-.prose h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
-.prose p, .prose dd { color: var(--mist); }
-.prose dl { margin: 0; display: grid; gap: 4px; }
-.prose dt { font-weight: 600; margin-top: 10px; }
-.prose dd { margin: 0; }
-/* how/: who does what, side by side, then what it means. */
-.how .who-does { max-width: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0; margin-top: 40px; border: 1px solid var(--night-line); border-radius: 16px; overflow: hidden; }
-.how .who-does section { padding: 24px; gap: 14px; align-content: start; min-width: 0; }
-.how .who-does section + section { background: rgba(14, 26, 51, 0.6); box-shadow: inset 1px 0 var(--night-line), inset 0 1px var(--night-line); }
-.how .who-does h2 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 1.125rem; }
-.how .who { font: 500 0.6875rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; }
-.how .who.me { background: var(--snow); color: var(--abyss); }
-.how .who.ai { border: 1px solid var(--ice); color: var(--ice); }
-.how ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.how li { position: relative; padding-left: 18px; color: var(--mist); }
-.how li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; border-radius: 2px; background: var(--snow); }
-.how .who-does section + section li::before { background: transparent; border: 1.5px solid var(--ice); }
-/* support/: the hardware to fund, in order, each with its state. */
-.hardware { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.hardware li { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; border: 1px solid var(--night-line); border-radius: 12px; padding: 14px 18px; background: rgba(14, 26, 51, 0.5); }
-.hardware li > div { display: grid; gap: 2px; flex: 1 1 24ch; }
-.hardware h3 { font-size: 1.0625rem; font-weight: 600; }
-.hardware p { font-size: 0.9375rem; }
-/* The Ko-fi goal's progress, above the list (tools/support.py). */
-.goal { display: grid; gap: 8px; margin: 0 0 14px; }
-.goal p { font-size: 0.9375rem; }
-.goal progress { width: 100%; height: 10px; border: 0; border-radius: 99px; overflow: hidden; background: var(--night-line); accent-color: var(--aurora); }
-.goal progress::-webkit-progress-bar { background: var(--night-line); }
-.goal progress::-webkit-progress-value { background: var(--aurora); border-radius: 99px; }
-.goal progress::-moz-progress-bar { background: var(--aurora); border-radius: 99px; }
-.hardware + .updated { margin-top: 10px; font-size: 0.8125rem; color: var(--mist); }
-
-
-/* The projects' cards (the chrome's .card: the pointer's glow and the rise
-   into view): under the pointer, also the card's border, its shadow and the
-   project's mark glowing. */
-.project .head img { transition: filter 0.3s; }
-.project .shot { transition: border-color 0.3s; }
-@media (hover: hover) {
-  .project:hover { border-color: #3a4d72; box-shadow: 0 30px 60px -36px rgb(0 0 0 / 0.9); }
-  .project:hover .shot { border-color: #3a4d72; }
-}
-.project:hover .head img, .project:focus-within .head img {
-  filter: drop-shadow(0 0 10px rgb(0 255 204 / 0.45)) drop-shadow(0 0 22px rgb(138 92 255 / 0.35));
+/* Pointed at, a place's light goes up; a constellation's lines too. */
+.sky:has(.to-bridge a:is(:hover, :focus-visible)) .at-bridge > .lit,
+.sky:has(.to-lantern a:is(:hover, :focus-visible)) .at-lantern > .lit,
+.sky:has(.to-playguard a:is(:hover, :focus-visible)) .at-playguard > .lit,
+.sky:has(.to-pulka a:is(:hover, :focus-visible)) .at-pulka > .lit,
+.sky:has(.to-ha a:is(:hover, :focus-visible)) .at-ha > .lit,
+.sky:has(.to-sdk a:is(:hover, :focus-visible)) .at-sdk > .lit,
+.sky:has(.to-atlas a:is(:hover, :focus-visible)) .at-atlas > .v-link,
+.sky:has(.to-aurore a:is(:hover, :focus-visible)) .at-aurore > .v-link { opacity: 1; }
+/* The page opens at dusk: the windows light up one after the other, once. */
+@media (prefers-reduced-motion: no-preference) {
+  .at .s-window { animation: v-lamp 0.5s ease-out backwards; }
+  @keyframes v-lamp { from { fill: var(--build-2); } }
+  .at-lantern .s-window { animation-delay: 0.35s; }
+  .at-playguard .s-window { animation-delay: 0.55s; }
+  .at-pulka .s-window { animation-delay: 0.75s; }
+  .at-ha .s-window { animation-delay: 0.9s; }
+  .at-ha .s-window, .at-bridge .s-window { animation-delay: 1.05s; }
+  .at-sdk .s-window { animation-delay: 1.2s; }
 }
 
-/* The latest releases: still a list, drawn as a timeline. The dates beside
-   a line of aurora, a dot on it for each release (the latest lit), the line
-   fading into the older ones. */
-.releases {
-  --date: 7rem; --rail: 20px; --gap: 16px; --dot: 33px;
-  position: relative; list-style: none; margin: 0; padding: 0; display: grid;
+/* ---- Every project, by what a visitor comes for. */
+.finder > section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 8px 32px; padding: 28px 0; border-top: 1px solid var(--line); }
+.finder > section:last-child { border-bottom: 1px solid var(--line); }
+.finder h3 { padding-top: 24px; }
+.finder ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 0; padding: 0; list-style: none; }
+.finder a { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 18px; align-content: start; height: 100%; padding: 18px; border-radius: var(--round-card); color: var(--text); text-decoration: none; transition: background-color 0.15s; }
+.finder img { grid-row: 1 / span 2; }
+.finder .name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.finder strong { font: 600 1.1875rem/1.35 var(--display); letter-spacing: -0.02em; }
+.finder .what { color: var(--muted); }
+.state { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
+.state:is(.soon, .preview, .draft, .tag) { padding: 1px 10px; border: 1px solid var(--edge); border-radius: 999px; font-size: 0.875rem; }
+@media (hover: hover) { .finder a:hover { background: var(--surface); } }
+@media (max-width: 1000px) {
+  .finder > section { grid-template-columns: minmax(0, 1fr); padding: 24px 0 16px; }
+  .finder h3 { padding-top: 0; }
+  .finder a { padding: 14px 0; }
+  .finder a:hover { background: none; }
 }
-.releases::before {
-  content: ""; position: absolute; top: var(--dot); bottom: 0; width: 2px; border-radius: 2px;
-  left: calc(var(--date) + var(--gap) + var(--rail) / 2 - 1px);
-  background: linear-gradient(to bottom, var(--aurora), var(--ice) 55%, var(--violet));
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent);
-  opacity: 0.75;
-}
-.releases li {
-  position: relative; display: grid; grid-template-columns: var(--date) var(--rail) 28px minmax(0, 1fr);
-  align-items: center; gap: 6px var(--gap); padding-block: 18px;
-}
-.releases li::before {
-  content: ""; grid-column: 2; grid-row: 1; justify-self: center; width: 12px; height: 12px; border-radius: 50%;
-  background: var(--abyss); box-shadow: 0 0 0 2px var(--ice), 0 0 14px -2px rgb(51 187 255 / 0.7);
-}
-.releases li:first-child::before { background: var(--aurora); box-shadow: 0 0 0 4px rgb(0 255 204 / 0.18), 0 0 18px 0 rgb(0 255 204 / 0.7); }
-.releases img { grid-column: 3; grid-row: 1; width: 28px; height: 28px; }
-.releases a { grid-column: 4; grid-row: 1; font-family: var(--display); font-weight: 600; font-size: 1.125rem; color: var(--snow); text-decoration: none; }
-.releases a:hover { color: var(--aurora); }
-.releases time { grid-column: 1; grid-row: 1; font-family: var(--mono); font-size: 0.875rem; color: var(--mist); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.releases li:first-child time { color: var(--aurora); }
-.releases p { grid-column: 3 / -1; grid-row: 2; color: var(--mist); font-size: 0.9375rem; max-width: 72ch; }
 @media (max-width: 640px) {
-  .project { padding: 20px; }
-  .project .head img { width: 52px; height: 52px; }
-  /* The date above the release's name, the line at the left. */
-  .releases { --date: 0px; --gap: 12px; --dot: 59px; }
-  .releases::before { left: calc(var(--rail) / 2 - 1px); }
-  .releases li { grid-template-columns: var(--rail) 28px minmax(0, 1fr); padding-block: 18px; }
-  .releases li::before { grid-column: 1; grid-row: 2; }
-  .releases time { grid-column: 2 / -1; grid-row: 1; }
-  .releases img { grid-column: 2; grid-row: 2; }
-  .releases a { grid-column: 3; grid-row: 2; }
-  .releases p { grid-column: 2 / -1; grid-row: 3; }
+  .finder ul { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .finder a { grid-template-columns: 44px minmax(0, 1fr); gap: 2px 16px; padding: 10px 0; }
+  .finder img { width: 44px; height: 44px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .project .head img, .project .shot { transition: none; }
+/* ---- PlayGuard: its title at the left, what it is at the right, then its
+   screen, whole. */
+.opening { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px clamp(40px, 6vw, 88px); align-items: end; }
+@media (max-width: 900px) { .opening { grid-template-columns: minmax(0, 1fr); } }
+.section-head .actions { margin-top: 10px; }
+/* On a phone, a section's two buttons share a line when they can: only the
+   opening's and the close's take one each. */
+@media (max-width: 480px) { main .section:not(.ground *) .actions { gap: 10px; } main .section:not(.ground *) .actions .button { flex: 1 1 auto; padding-inline: 16px; } }
+
+/* ---- From a server to the console, in four steps on one line of light. */
+.path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 40px); padding: 0; list-style: none; }
+.path li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; }
+/* The marks have a margin of their own: they start where the text does. */
+.path li > :first-child { width: 56px; height: 56px; margin: 0 0 12px -7px; }
+.path .own { display: grid; place-items: center; border: 7px solid transparent; color: var(--text); }
+.path .own svg { box-sizing: content-box; padding: 9px; border-radius: 9px; box-shadow: inset 0 0 0 2px var(--muted); }
+.path li:not(:last-child)::before { content: ""; position: absolute; top: 27px; left: 62px; right: calc(clamp(20px, 3vw, 40px) * -1 + 16px); height: 2px; border-radius: 2px; background: var(--accent); }
+.path li:not(:last-child)::after { content: ""; position: absolute; top: 24px; right: calc(clamp(20px, 3vw, 40px) * -1 + 16px); width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.path h4 a { color: inherit; text-decoration-color: var(--line); }
+.path h4 { font-size: 1.1875rem; line-height: 1.35; letter-spacing: -0.02em; }
+.path p { color: var(--muted); }
+.way { grid-column: 1 / -1; padding-top: clamp(16px, 3vw, 40px); }
+.split.flip > .way { order: 2; }
+.way .section-text { margin: 12px 0 clamp(28px, 3vw, 40px); }
+@media (max-width: 720px) {
+  .path { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .path li { grid-template-columns: 49px minmax(0, 1fr); gap: 4px 18px; min-height: 84px; }
+  .path li > :first-child { grid-row: 1 / span 2; margin: 0 0 0 -7px; }
+  .path li:not(:last-child)::before { top: 68px; bottom: -20px; left: 20px; right: auto; width: 2px; height: auto; }
+  .path li:not(:last-child)::after { top: auto; bottom: -20px; left: 17px; right: auto; }
 }
+@media (hover: hover) { .path h4 a:hover { text-decoration-color: currentcolor; } }
 
-/* insights/: a pointer to Atlas's site, its button under the lede. */
-.insights .actions { margin-top: 24px; }
+/* ---- Under Aurore, what else there is to build with. */
+.pair { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 clamp(40px, 6vw, 88px); margin: 0; padding: 0; list-style: none; }
+.pair a { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 20px; align-content: start; height: 100%; padding: 24px 0; border-top: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.pair img { grid-row: 1 / span 2; }
+.pair strong { font: 600 1.1875rem/1.35 var(--display); letter-spacing: -0.02em; text-decoration: underline transparent; text-underline-offset: 0.2em; }
+.pair span { color: var(--muted); }
+@media (hover: hover) { .pair a:hover strong { text-decoration-color: currentcolor; } }
 
-/* brand/: the marks on the night and on light, the colours as swatches, the files. */
-.look .marks, .look .swatches, .look .files { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; max-width: none; }
-.look .marks li { display: grid; place-items: center; padding: 20px 28px; border-radius: 12px; background: var(--night); }
-.look .marks li.light { background: var(--snow); }
-.look .swatches li { display: grid; gap: 2px; min-width: 112px; padding: 8px 8px 12px; border-radius: 10px; background: var(--night); border: 1px solid rgb(169 182 204 / 0.25); }
-.look .swatches li::before { content: ""; height: 44px; border-radius: 6px; margin-bottom: 8px; border: 1px solid rgb(169 182 204 / 0.25); }
-.look .swatches b, .look .swatches code { padding-inline: 6px; color: var(--snow); }
-.look .swatches b { font-family: var(--display); font-weight: 600; }
-.look .swatches code { font-family: var(--mono); font-size: 0.8125rem; }
-.look .swatches .c-abyss::before { background: #0B1424; }
-.look .swatches .c-night::before { background: #0E1A33; }
-.look .swatches .c-snow::before { background: #E8EEF7; }
-.look .swatches .c-mist::before { background: #A9B6CC; }
-.look .swatches .c-aurora::before { background: #00FFCC; }
-.look .swatches .c-ice::before { background: #33BBFF; }
-.look .swatches .c-violet::before { background: #8A5CFF; }
-.look .files a { font-family: var(--mono); font-size: 0.875rem; }
-.look .actions { margin-top: 8px; }
+/* ---- Releases: the home page's latest, and news/. */
+.releases { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.releases li { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); }
+.releases a { justify-self: start; color: var(--text); font: 600 1.1875rem/1.35 var(--display); letter-spacing: -0.02em; text-decoration-color: transparent; }
+.releases time { color: var(--muted); font-size: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.releases p { grid-column: 2 / -1; max-width: 62ch; color: var(--muted); }
+@media (hover: hover) { .releases a:hover { text-decoration-color: currentcolor; } }
+h2 a { color: inherit; text-decoration-color: transparent; }
+@media (hover: hover) { h2 a:hover { text-decoration-color: currentcolor; } }
+.none { padding: 20px 0; border-block: 1px solid var(--line); color: var(--muted); }
+.none::first-letter { text-transform: uppercase; }
+
+/* ---- The other pages. */
+.text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.text > p { max-width: 68ch; color: var(--muted); }
+.hero-inner .translation { margin-top: 14px; }
+.section-text a, .text a { overflow-wrap: anywhere; }
+/* how/: who does what, side by side. */
+.who-does { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; padding-top: clamp(24px, 3vw, 40px); }
+.who-does > * + * { margin-top: 0; }
+.who-does .card { gap: 22px; padding: clamp(24px, 3vw, 40px); }
+.who-does h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.who-does ul { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.who-does li { position: relative; padding-left: 24px; color: var(--muted); }
+.who-does li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.who-does .card + .card li::before { background: none; box-shadow: inset 0 0 0 2px var(--link); }
+/* support/: the hardware to fund, in order, each with its state. */
+.hardware { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.hardware li { display: flex; align-items: start; justify-content: space-between; gap: 8px 24px; padding: 20px 0; border-top: 1px solid var(--line); }
+.hardware li > div { display: grid; gap: 4px; min-width: 0; }
+.hardware h3 { font-size: 1.1875rem; }
+.hardware p { color: var(--muted); }
+.hardware .state { flex: none; }
+.hardware .state.live { border-color: transparent; background: var(--action); color: var(--action-text); }
+.hardware + .updated { margin-top: 16px; color: var(--muted); font-size: 0.9375rem; }
+/* The Ko-fi goal's progress, above the list (tools/support.py). */
+.goal { display: grid; gap: 10px; margin-bottom: 28px; }
+.goal progress { width: 100%; height: 10px; border: 0; border-radius: 99px; overflow: hidden; background: var(--line); accent-color: var(--accent); }
+.goal progress::-webkit-progress-bar { background: var(--line); }
+.goal progress::-webkit-progress-value { background: var(--accent); border-radius: 99px; }
+.goal progress::-moz-progress-bar { background: var(--accent); border-radius: 99px; }
+/* brand/: the marks on the night and on light, the colours, the faces, the
+   files. The brand's own colours: they do not follow the theme. */
+.marks, .swatches, .faces, .files { margin: 0; padding: 0; list-style: none; }
+.marks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.marks li { display: grid; place-items: center; min-height: 160px; padding: 24px; border: 1px solid var(--edge); border-radius: var(--round-card); background: #0b1424; }
+.marks li.light { background: #e8eef7; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 20px 12px; }
+.swatches li { display: grid; gap: 2px; }
+.swatches li::before { content: ""; height: 88px; margin-bottom: 10px; border: 1px solid var(--edge); border-radius: 16px; }
+.swatches b { font: 600 1.0625rem/1.35 var(--display); }
+.swatches code { padding: 0; background: none; color: var(--muted); }
+.c-abyss::before { background: #0b1424; }
+.c-night::before { background: #0e1a33; }
+.c-snow::before { background: #e8eef7; }
+.c-mist::before { background: #a9b6cc; }
+.c-aurora::before { background: #00ffcc; }
+.c-ice::before { background: #33bbff; }
+.c-violet::before { background: #8a5cff; }
+.faces { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px 12px; }
+.faces li { display: grid; gap: 4px; color: var(--muted); }
+.faces span { color: var(--text); font-size: 4rem; line-height: 1.1; }
+.f-sora span { font-family: "Sora", sans-serif; font-weight: 600; letter-spacing: -0.04em; }
+.f-figtree span { font-family: "Figtree", sans-serif; font-weight: 500; }
+.f-mono span { font-family: "JetBrains Mono", monospace; }
+.files { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 24px; }
+.files a { display: inline-block; min-height: 44px; padding: 9px 0; font: 0.9375rem/1.7 var(--mono); }

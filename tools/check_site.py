@@ -6,7 +6,7 @@
 - what every one of Boréale's sites passes (library/boreale-site,
   boreale_site.check): no {{key}} left, links and #anchors that lead
   somewhere, links out by the rule "liens sortants anonymes" and their UTM
-  tags, the page chrome (one header with the menu of the sites, no pill, the
+  tags, the page chrome (one header with the menu of the sites and its call to action, the
   footer linking to every site), nothing the Content-Security-Policy blocks, Umami's tracker, no
   e-mail address, the schema.org data read as JSON;
 - the catalogs of site/i18n/ and boreale-site's: the same keys as en-US.json,
@@ -44,7 +44,7 @@ def main() -> None:
         sys.exit(__doc__)
     site = Path(sys.argv[1])
     errors = boreale.check_catalogs(ROOT / "site" / "i18n", optional={"fr": {"legal_translation"}})
-    found, pages = check.pages(site, boreale.Site("boreale", os.environ.get("SITE_URL")), chrome=True, cta=False)
+    found, pages = check.pages(site, boreale.Site("boreale", os.environ.get("SITE_URL")), chrome=True)
     errors += found
     errors += token_errors()
 

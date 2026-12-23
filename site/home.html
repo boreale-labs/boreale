@@ -1,94 +1,90 @@
-<main id="main" class="wrap">
-    <section class="section" id="projects">
-      <div class="section-head">
-        <span class="eyebrow">{{projects_eyebrow}}</span>
-        <h2>{{projects_title}}</h2>
-        <p>{{projects_lede}}</p>
+<section class="hero">
+    <h1>{{hero_title}}</h1>
+    <p class="lede">{{hero_lede}}</p>
+    <div class="actions">
+      <a class="button primary" href="#projects">{{cta_find}}</a>
+      <a class="button" href="{{playguard_try}}">{{cta_try_playguard}}</a>
+      <small>{{hero_note}}</small>
+    </div>
+  </section>
+  {{scene}}
+  {{places}}
+</div>
+<main id="main">
+  <section class="section" id="projects">
+    <div class="section-head">
+      <h2>{{finder_title}}</h2>
+      <p>{{finder_text}}</p>
+    </div>
+    {{finder}}
+  </section>
+
+  <section class="section" id="playguard">
+    <div class="opening">
+      <h2>{{pg_title}}</h2>
+      <div>
+        <p class="section-text">{{pg_text}}</p>
+        <div class="actions"><a class="button primary" href="{{playguard_url}}">{{pg_site}}</a><a class="button" href="{{playguard_try}}">{{try_browser}}</a></div>
       </div>
-      <div class="projects">
-        <article class="project card">
-          <img class="shot" src="{{root}}assets/shots/playguard.webp" alt="{{playguard_shot}}" width="960" height="540" loading="lazy">
-          <div class="head"><img src="{{root}}assets/marks/playguard.svg" alt="" width="52" height="52"><div><h3><a href="{{playguard_url}}">PlayGuard</a></h3><span class="kind">{{playguard_kind}}{{playguard_version}}</span></div></div>
-          <p>{{playguard_text}}</p>
-          <div class="foot">
-            <span class="state live">{{playguard_state}}</span>
-            <p class="links"><a href="{{playguard_try}}">{{playguard_try_label}}</a><a href="https://github.com/boreale-labs/PlayGuard" referrerpolicy="strict-origin">{{code_label}}</a></p>
-          </div>
-        </article>
-        <article class="project card">
-          <img class="shot" src="{{root}}assets/shots/pulka.webp" alt="{{pulka_shot}}" width="960" height="540" loading="lazy">
-          <div class="head"><img src="{{root}}assets/marks/pulka.svg" alt="" width="52" height="52"><div><h3><a href="{{pulka_url}}">Pulka</a></h3><span class="kind">{{pulka_kind}}{{pulka_version}}</span></div></div>
-          <p>{{pulka_text}}</p>
-          <div class="foot">
-            <span class="state">{{pulka_state}}</span>
-            <p class="links"><a href="{{pulka_try}}">{{pulka_try_label}}</a><a href="https://github.com/boreale-labs/Pulka" referrerpolicy="strict-origin">{{code_label}}</a></p>
-          </div>
-        </article>
-        <article class="project card">
-          <img class="shot" src="{{root}}assets/shots/aurore.webp" alt="{{aurore_shot}}" width="960" height="540" loading="lazy">
-          <div class="head"><img src="{{root}}assets/marks/aurore.svg" alt="" width="52" height="52"><div><h3><a href="{{aurore_url}}">Aurore</a></h3><span class="kind">{{aurore_kind}}{{aurore_version}}</span></div></div>
-          <p>{{aurore_text}}</p>
-          <div class="foot">
-            <span class="state">{{aurore_state}}</span>
-            <p class="links"><a href="{{aurore_try}}">{{aurore_try_label}}</a><a href="https://github.com/boreale-labs/Aurore" referrerpolicy="strict-origin">{{code_label}}</a></p>
-          </div>
-        </article>
-      </div>
-      <div class="open">
-        <h3 class="open-title">{{sites_open}}</h3>
-        <div class="others">
-          <article class="other">
-            <div class="head"><img src="{{root}}assets/marks/atlas.svg" alt="" width="44" height="44"><div><h4><a href="{{atlas_url}}">Atlas</a></h4><span class="kind">{{atlas_kind}}</span></div></div>
-            <p>{{atlas_text}}</p>
-            <div class="foot">
-              <span class="state">{{sites_preview}}</span>
-              <p class="links"><a href="{{atlas_try}}">{{atlas_try_label}}</a><a href="https://github.com/boreale-labs/Atlas" referrerpolicy="strict-origin">{{code_label}}</a></p>
-            </div>
-          </article>
-          <article class="other">
-            <div class="head"><img src="{{root}}assets/marks/lantern.svg" alt="" width="44" height="44"><div><h4><a href="{{lantern_url}}">Lantern</a></h4><span class="kind">{{lantern_kind}}</span></div></div>
-            <p>{{lantern_text}}</p>
-            <div class="foot">
-              <span class="state">{{lantern_state}}</span>
-              <p class="links"><a href="{{lantern_try}}">{{lantern_try_label}}</a><a href="https://github.com/boreale-labs/lantern" referrerpolicy="strict-origin">{{code_label}}</a></p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-    {{news}}
-    <section class="section" id="ground">
-      <div class="section-head">
-        <span class="eyebrow">{{ground_eyebrow}}</span>
-        <h2>{{ground_title}}</h2>
-      </div>
-      <div class="ground">
-        <div><h3>{{ground_1_title}}</h3><p>{{ground_1_text}}</p></div>
-        <div><h3>{{ground_2_title}}</h3><p>{{ground_2_text}}</p></div>
-        <div><h3>{{ground_3_title}}</h3><p>{{ground_3_text}}</p></div>
-        <div><h3>{{ground_4_title}}</h3><p>{{ground_4_text}}</p></div>
-      </div>
-    </section>
-    <section class="section" id="support">
-      <div class="section-head">
-        <span class="eyebrow">{{nav_support}}</span>
-        <h2>{{home_support_title}}</h2>
-        <p>{{home_support_text}}</p>
-      </div>
-      <div class="actions"><a class="button primary" href="{{root}}{{home}}support/">{{home_support_cta}}</a></div>
-    </section>
-    <section class="section" id="brand">
-      <div class="section-head">
-        <span class="eyebrow">{{nav_brand}}</span>
-        <h2>{{home_brand_title}}</h2>
-        <p>{{home_brand_text}}</p>
-      </div>
-      <div class="actions"><a class="button" href="{{root}}{{home}}brand/">{{home_brand_cta}}</a></div>
-    </section>
-    <section class="section">
-      <div class="promise">
-        <h2>{{promise_title}}</h2>
-        <p>{{promise_text}}</p>
-      </div>
-    </section>
-  </main>
+    </div>
+    {{playguard_shot_figure}}
+    {{pg_facts}}
+  </section>
+
+  <section class="section split" id="home-assistant">
+    <div class="section-head">
+      <h2>{{ha_title}}</h2>
+      <p>{{ha_text}}</p>
+      <div class="actions"><a class="button" href="{{ha_url}}">{{ha_site}}</a><small>{{ha_note}}</small></div>
+    </div>
+    {{ha_rows}}
+  </section>
+
+  <section class="section split flip middle" id="pulka">
+    <div class="section-head">
+      <h2>{{pk_title}}</h2>
+      <p>{{pk_text}}</p>
+      <div class="actions"><a class="button" href="{{pulka_try}}">{{try_browser}}</a><a class="button" href="{{pulka_url}}">{{pk_site}}</a><small>{{pk_note}}</small></div>
+    </div>
+    {{pulka_shot_figure}}
+    <div class="way">
+      <h3>{{path_title}}</h3>
+      <p class="section-text">{{path_text}}</p>
+      {{path}}
+    </div>
+  </section>
+
+  <section class="section split middle" id="aurore">
+    <div class="section-head">
+      <h2>{{au_title}}</h2>
+      <p>{{au_text}}</p>
+      <div class="actions"><a class="button" href="{{aurore_url}}">{{au_site}}</a><a class="button" href="{{aurore_try}}">{{au_demo}}</a></div>
+    </div>
+    {{aurore_shot_figure}}
+    <ul class="pair">
+      <li><a href="{{atlas_url}}"><img src="{{root}}assets/marks/atlas.svg" alt="" width="44" height="44"><strong>{{atlas_card}}</strong><span>{{atlas_card_text}}</span></a></li>
+      <li><a href="{{sdk_url}}"><img src="{{root}}assets/marks/sdk.svg" alt="" width="44" height="44"><strong>{{sdk_card}}</strong><span>{{sdk_card_text}}</span></a></li>
+    </ul>
+  </section>
+
+  {{news}}
+
+  <section class="section split" id="questions">
+    <div class="section-head"><h2>{{faq_title}}</h2></div>
+    <div class="questions">
+      <details open><summary>{{faq_need}}</summary><p>{{faq_need_text}}</p></details>
+      <details><summary>{{faq_games}}</summary><p>{{faq_games_text}}</p></details>
+      <details><summary>{{faq_cost}}</summary><p>{{faq_cost_text}}</p><p><a href="{{base}}support/">{{home_support_cta}}</a></p></details>
+      <details><summary>{{faq_languages}}</summary><p>{{faq_languages_text}}</p></details>
+      <details><summary>{{faq_who}}</summary><p>{{faq_who_text}}</p><p><a href="{{base}}how/">{{chrome_how}}</a></p></details>
+    </div>
+  </section>
+
+  <div class="ground"><section class="section">
+    <div class="section-head">
+      <h2>{{close_title}}</h2>
+      <p>{{close_text}}</p>
+    </div>
+    <div class="actions"><a class="button primary" href="{{playguard_try}}">{{cta_try_playguard}}</a><a class="button" href="{{pulka_try}}">{{cta_try_pulka}}</a></div>
+  </section></div>
+</main>

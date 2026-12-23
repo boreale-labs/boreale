@@ -32,10 +32,14 @@ jobs:
     permissions:
       contents: read
       pages: read   # asked by the reusable workflow (the site's address)
-    uses: boreale-labs/boreale-site/.github/workflows/site.yml@2e36bfda94522209b68c87b1aeae225ec6adb3ee # main
+    uses: boreale-labs/boreale-site/.github/workflows/site.yml@c86d6de9d60e55095b17da13f445760fcb25e646 # main
     with:
-      timeout_minutes: 15
-      layout_timeout_minutes: 8
+      timeout_minutes: 25
+      layout_timeout_minutes: 15
+      browsers: '["chromium", "firefox", "webkit"]'
+      # Every page on a phone; the home page and the longest languages' on the other screens too.
+      wide: '["", "de/", "ja/", "ru/"]'
+      axe_english: true   # the fifteen languages share their markup
       github_token: true   # the projects' releases, without the API's anonymous limit
       # On main, releases GitHub cannot give fail the build: the site
       # served keeps its versions rather than lose them.
