@@ -108,7 +108,7 @@ def try_url(key: str, language: str) -> str:
 # The pages other than 404.html, by their path under each language's folder.
 PAGES = {"": "home.html", "support/": "support.html", "how/": "how.html", "legal/": "legal.html",
          "insights/": "insights.html", "brand/": "brand.html", "news/": "news.html"}
-# Each project's releases, with its own social image: news/<project>/.
+# Each project's releases, with its site's picture for a shared link: news/<project>/.
 PAGES.update({f"news/{key}/": "news.html" for key in PROJECTS})
 
 # Atlas, the open data Pulka reads (https://github.com/boreale-labs/Atlas),
@@ -264,18 +264,13 @@ def changelog(found: list, language: str, catalog: dict, root: str, only: str = 
     return "\n    ".join(sections)
 
 
-def social_image(key: str, root: str) -> str:
-    """The og:image tags of a page: the WebP (a fraction of the PNG's weight)
-    first, the PNG after it for the scrapers that do not read WebP, and the
-    PNG for the Twitter card, which does not take two."""
-    base = f"{SITE_URL}assets/social/{key}"
-    return (f'<meta property="og:image" content="{base}.webp">\n'
-            '<meta property="og:image:type" content="image/webp">\n'
-            f'<meta property="og:image" content="{base}.png">\n'
-            '<meta property="og:image:type" content="image/png">\n'
-            '<meta property="og:image:width" content="1280">\n'
-            '<meta property="og:image:height" content="640">\n'
-            f'<meta name="twitter:image" content="{base}.png">')
+def share_image(news_of: str, language: str, catalog: dict) -> str:
+    """The picture shown for a link to a page: this site's, or, on a project's
+    news, the project's own, which its site serves in the same languages."""
+    if not news_of:
+        return BOREALE.share_image(language, catalog["title"])
+    project = boreale.Site(news_of)
+    return project.share_image(language, f'{project.name} — {catalog[f"sites_{news_of}"]}')
 
 
 def structured(language: str, catalog: dict, found: list) -> str:
@@ -406,7 +401,7 @@ def page(language: str, catalog: dict, body: str, root: str, url: str, title: st
                               else catalog["news_eyebrow"])
     values["news_intro"] = (f'<p class="lede"><a href="{home}news/">{catalog["news_all"]}</a></p>' if news_of
                             else f'<p class="lede">{catalog["news_page_lede"]}</p>')
-    values["og_image"] = social_image(news_of or "boreale", root)
+    values["share_image"] = share_image(news_of, language, catalog)
     values["hardware"] = support.render(SUPPORT, catalog, "") if path == "support/" else ""
     values["jsonld"] = structured(language, catalog, found)
     values["body"] = fill(body, values)
@@ -469,14 +464,6 @@ def main() -> None:
         shutil.copy(ROOT / "branding" / "boreale" / "png" / f"{name}.png", out / "assets" / "brand" / f"{name}.png")
     for name in ("tokens.css", "tokens.json"):
         shutil.copy(ROOT / "branding" / name, out / "assets" / "brand" / name)
-
-    # The social images (og:image): Boréale's, the default, and each project's.
-    (out / "assets" / "social").mkdir()
-    for key in ("boreale", *PROJECTS):
-        for ext in ("png", "webp"):
-            source = ROOT / "branding" / key / "png" / f"social-preview.{ext}"
-            if source.exists():
-                shutil.copy(source, out / "assets" / "social" / f"{key}.{ext}")
 
     bodies = {path: (SITE / name).read_text(encoding="utf-8") for path, name in PAGES.items()}
     lost = (SITE / "lost.html").read_text(encoding="utf-8")

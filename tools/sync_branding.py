@@ -14,7 +14,6 @@ tools/render_icons.mjs) stays its own.
 from __future__ import annotations
 
 import filecmp
-import json
 import shutil
 import sys
 from pathlib import Path
@@ -38,12 +37,6 @@ def site_icons(project: str, assets: str) -> dict[str, str]:
 
 
 # Each repository: {its path: the kit's path, under branding/}.
-# The social previews in the sites' languages (tools/social_taglines.json): the site's og:image by language.
-def social_by_language(project: str) -> dict[str, str]:
-    languages = json.loads((ROOT / "tools" / "social_taglines.json").read_text(encoding="utf-8"))[project]
-    return {f"site/assets/social/{code}.jpg": f"{project}/png/social/{code}.jpg" for code in languages}
-
-
 TARGETS: dict[str, dict[str, str]] = {
     "boreale-site": {f"assets/marks/{p}.svg": f"{p}/mark.svg" for p in PROJECTS},
     "PlayGuard": {
@@ -56,7 +49,6 @@ TARGETS: dict[str, dict[str, str]] = {
         "images/favicon.ico": "playguard/png/favicon.ico",
         "images/icon-192.png": "playguard/png/icon-192.png",
         "images/icon-512.png": "playguard/png/icon-512.png",
-        "images/social-preview.png": "playguard/png/social-preview.png",
         ".github/readme/banner.png": "playguard/png/banner.png",
     },
     "Pulka": {
@@ -69,7 +61,6 @@ TARGETS: dict[str, dict[str, str]] = {
         "images/favicon.ico": "pulka/png/favicon.ico",
         "images/icon-192.png": "pulka/png/icon-192.png",
         "images/icon-512.png": "pulka/png/icon-512.png",
-        ".github/readme/social-preview.png": "pulka/png/social-preview.png",
         ".github/readme/banner.png": "pulka/png/banner.png",
     },
     "Sillage": {
@@ -89,7 +80,6 @@ TARGETS: dict[str, dict[str, str]] = {
         ".github/branding/mark-mono-white.svg": "aurore/mark-mono-white.svg",
         ".github/branding/icon.png": "aurore/png/icon-256.png",
         ".github/branding/favicon.ico": "aurore/png/favicon.ico",
-        ".github/branding/social-preview.png": "aurore/png/social-preview.png",
         ".github/readme/banner.png": "aurore/png/banner.png",
     },
     "boreale-ha": {
@@ -99,24 +89,17 @@ TARGETS: dict[str, dict[str, str]] = {
         "custom_components/boreale/brand/icon@2x.png": "ha/png/icon-tile-512.png",
         ".github/readme/icon.png": "ha/png/icon-tile-512.png",
         ".github/readme/banner.png": "ha/png/banner.png",
-        ".github/readme/social-preview.png": "ha/png/social-preview.png",
-        "site/assets/social-preview.png": "ha/png/social-preview.png",
         **site_icons("ha", "site/assets"),
     },
     "Atlas": {
         ".github/readme/banner.png": "atlas/png/banner.png",
-        "site/assets/social-preview.png": "atlas/png/social-preview.png",
         **site_icons("atlas", "site/assets"),
     },
     "lantern-sdk": {
         ".github/readme/banner.png": "sdk/png/banner.png",
-        "site/assets/social-preview.png": "sdk/png/social-preview.png",
-        **social_by_language("sdk"),
     },
     "lantern-bridge": {
         ".github/readme/banner.png": "bridge/png/banner.png",
-        "site/assets/social-preview.png": "bridge/png/social-preview.png",
-        **social_by_language("bridge"),
     },
     "boreale-kit": {
         ".github/readme/banner.png": "kit/png/banner.png",

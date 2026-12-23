@@ -3,7 +3,9 @@
    boreale-site's landscape (landscape.css, its docs/design.md), loaded first. */
 
 /* ---- The village (tools/village.py): a place for each project. */
-.village { --scene-rise: 0.32; }
+.village { --scene-rise: 0.32; --share-zoom: 1; }
+/* The share image (boreale-site's tools/share_images.py): the words are where the constellations stand. */
+.share .at-atlas, .share .at-aurore { display: none; }
 .v-line, .v-post, .v-hull, .v-link { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .v-line { stroke: var(--build); stroke-width: 3.5; }
 .v-post { stroke: var(--build); stroke-width: 7; }
