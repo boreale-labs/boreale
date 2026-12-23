@@ -53,7 +53,7 @@
   "aurore_try_label": "브라우저에서 데모 보기",
   "code_label": "코드",
   "atlas_kind": "공개 데이터",
-  "atlas_text": "Switch부터 Steam, GOG, Xbox까지 모든 플랫폼의 게임에 대한 공개 데이터와, 스토어마다 다른 게임 ID를 서로 잇는 연결. 매일 갱신되는 단순한 JSON 파일입니다. Pulka는 Switch 파일을 읽습니다.",
+  "atlas_text": "Switch부터 Steam, GOG, Xbox까지 모든 플랫폼의 게임에 대한 공개 데이터와, 스토어마다 다른 게임 ID를 서로 잇는 연결. 매주 새로 만들고 트렌드는 매일 갱신하는 단순한 JSON 파일입니다. Pulka는 Switch 파일을 읽습니다.",
   "atlas_try_label": "데이터 탐색하기",
   "lantern_kind": "개방형 프로토콜",
   "lantern_text": "콘솔 홈브류와, 자기 게임을 위해 집에서 돌리는 라이브러리 서버 사이의 REST·JSON 기반 개방형 버전 관리 프로토콜. 라이브러리를 둘러보고, SHA-256을 확인하며 내려받고, 세이브 백업과 치트를 보관합니다. JSON Schema, 적합성 테스트 모음, 참조 서버가 함께 있습니다. 명세는 CC BY 4.0, 나머지는 MIT.",
