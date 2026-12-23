@@ -33,9 +33,9 @@ site/insights.html is insights/: a pointer to Atlas's own site
 kept so that its old links still lead somewhere.
 
 The projects' releases come from GitHub's API at each build: the latest
-version on each card, the latest releases on the home page and in feed.atom.
+version beside each name, all of them on news/ and in feed.atom.
 GITHUB_TOKEN, when set, lifts the API's rate limit; SITE_OFFLINE=1 builds
-without them (the cards then show no version, the home page no releases).
+without them (no version, no releases then).
 SITE_STRICT=1 fails the build when they cannot be read, rather than publish
 a site without them (main's workflow: the site already served stays).
 SITE_URL is the site's address (https://boreale.dev/ by default).
@@ -72,13 +72,12 @@ SITE_URL = BOREALE.url
 ORIGINAL = "fr"
 OWNER = "JigSawFr"  # the maintainer's profile and name
 ORG = "boreale-labs"  # the organisation that owns the repositories
-RELEASES_SHOWN = 3
 # versions.json's schema: {"schema": 1, "projects": {project: "vX"}}, read by
 # PlayGuard's, Pulka's and Aurore's builds (versions_of()), which also read
 # the flat {project: "vX"} of before.
 VERSIONS_SCHEMA = 1
 SUPPORT = support.read(SITE / "data" / "support.json")  # support/'s goal and devices, by hand
-SUMMARY_LENGTH = 280  # a release's lede, at most (feed.atom, the home page)
+SUMMARY_LENGTH = 280  # a release's lede, at most (feed.atom, news/)
 
 # Each project: its repository, its site at its sub-domain of boreale.dev
 # (the same language folders as this one's), and its simulator or demo there.
@@ -122,18 +121,17 @@ PAGES.update({f"news/{key}/": "news.html" for key in PROJECTS})
 # has its own site; insights/ leads there.
 ATLAS = "https://atlas.boreale.dev/"
 
-# The home page's list of every project, by what a visitor comes for: the
-# catalogs' heading, then boreale-site's sites (sites.json's keys).
-FINDER = (("finder_play", ("playguard", "pulka")), ("finder_home", ("ha", "bridge")),
-          ("finder_build", ("aurore", "sdk", "lantern", "atlas")))
+# The home page's list of every project, by what brings a visitor here: the
+# catalogs' heading (and its line, *_text), then boreale-site's sites (sites.json's keys).
+FINDER = (("for_kids", ("playguard",)), ("for_server", ("pulka", "bridge")), ("for_house", ("ha",)),
+          ("for_dev", ("aurore", "sdk", "lantern", "atlas")))
 SITES = {s["key"]: s for _, group in BOREALE.groups for s in group}
 
-# Where a game goes from a server at home to the console: the mark of each
-# step (none for the visitor's own library) and its project's name.
-PATH = (("library", None), ("bridge", "bridge"), ("lantern", "lantern"), ("pulka", "pulka"))
-LIBRARY_ICON = ('<svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" '
-                'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="7" rx="2"/>'
-                '<rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>')
+# The home page's school night: the hour, the catalogs' words (evening_*), the
+# project it shows, and whether its capture has a light one (site/README.md, "The captures").
+EVENING = (("17:00", "pick", "pulka", True), ("18:50", "more", "ha", True), ("19:15", "stop", "playguard", False),
+           ("21:00", "day", "playguard", False))
+EVENING_SIZE = (800, 600)
 
 # The libraries under Aurore and the apps, from the one that shows most: each a
 # fork of ORG's (`repo`) of someone else's project (`origin`), its authors and
@@ -204,35 +202,43 @@ def summary(notes: str) -> str:
     return text
 
 
+def state(key: str, catalog: dict, latest: dict) -> str:
+    """Where a project stands: its latest version, or the menu's own word for it."""
+    status = SITES[key]["status"]
+    if key in latest and status in (None, "soon"):  # "soon" is only until a release is out
+        return f'<span class="state">{html.escape(latest[key])}</span>'
+    return f'<span class="state {status}">{catalog["sites_" + status]}</span>' if status else ""
+
+
 def finder(language: str, catalog: dict, root: str, latest: dict) -> str:
-    """The home page's list: under what a visitor comes for, each project
-    with its mark, its latest version or where it stands (the menu's own
-    words), and what it does for them."""
+    """The home page's list: under what brings a visitor here, each project
+    with its mark, where it stands and what it does for them."""
     def entry(key):
         site = SITES[key]
-        if key in latest and site["status"] in (None, "soon"):  # "soon" is only until a release is out
-            state = f'<span class="state">{html.escape(latest[key])}</span>'
-        elif site["status"]:
-            state = f'<span class="state {site["status"]}">{catalog["sites_" + site["status"]]}</span>'
-        else:
-            state = ""
         return (f'<li><a href="{site["url"]}{folder(language)}"><img src="{root}assets/marks/{key}.svg" alt="" width="52" height="52">'
-                f'<span class="name"><strong>{site["name"]}</strong> {state}</span><span class="what">{catalog["is_" + key]}</span></a></li>')
+                f'<span class="name"><strong>{site["name"]}</strong> {state(key, catalog, latest)}</span>'
+                f'<span class="what">{catalog["is_" + key]}</span></a></li>')
 
     return '<div class="finder">' + "".join(
-        f'<section><h3>{catalog[title]}</h3><ul>{"".join(entry(key) for key in keys)}</ul></section>'
+        f'<section><div><h3>{catalog[title]}</h3><p>{catalog[title + "_text"]}</p></div>'
+        f'<ul>{"".join(entry(key) for key in keys)}</ul></section>'
         for title, keys in FINDER) + "</div>"
 
 
-def path_of_a_game(language: str, catalog: dict, root: str) -> str:
-    """The home page's four steps from a server to the console, in order."""
-    def step(what, key):
-        mark = (f'<img src="{root}assets/marks/{key}.svg" alt="" width="56" height="56">' if key
-                else f'<span class="own">{LIBRARY_ICON}</span>')
-        name = (f'<a href="{SITES[key]["url"]}{folder(language)}">{SITES[key]["name"]}</a>' if key else catalog["path_library"])
-        return f'<li>{mark}<h4>{name}</h4><p>{catalog[f"path_{what}_text"]}</p></li>'
+def evening(language: str, catalog: dict, root: str, latest: dict) -> str:
+    """The home page's school night, hour by hour: what happens, the capture
+    of the app at that hour, and that app with where it stands."""
+    base = f"{root}assets/shots/{folder(language)}evening-"
 
-    return '<ol class="path swipe">' + "".join(step(*one) for one in PATH) + "</ol>"
+    def beat(hour, what, key, light):
+        light, dark = (f"{base}{what}-light.webp", f"{base}{what}-dark.webp") if light else (f"{base}{what}.webp", None)
+        return (f'<li><div class="beat"><time>{hour}</time><h3>{catalog[f"evening_{what}"]}</h3>'
+                f'<p>{catalog[f"evening_{what}_text"]}</p></div>'
+                f'{landscape.shot(light, catalog[f"evening_{what}_shot"], *EVENING_SIZE, dark=dark)}'
+                f'<a class="with" href="{SITES[key]["url"]}{folder(language)}"><img src="{root}assets/marks/{key}.svg" alt="" width="32" height="32">'
+                f'<strong>{SITES[key]["name"]}</strong> {state(key, catalog, latest)}</a></li>')
+
+    return '<ol class="evening swipe">' + "".join(beat(*one) for one in EVENING) + "</ol>"
 
 
 def stack(language: str, catalog: dict, root: str) -> str:
@@ -276,29 +282,18 @@ def shot(name: str, language: str, catalog: dict, root: str, frame: str = "") ->
                           phone=(f"{base}-phone-light.webp", f"{base}-phone-dark.webp", *phone) if phone else None)
 
 
-def release(r: dict, language: str, root: str, lede: bool = True) -> str:
-    """One release of a list: the project's mark, its version, its day and, with `lede`, what it brings."""
+def release(r: dict, language: str, root: str) -> str:
+    """One release of a list: the project's mark, its version, its day and what it brings."""
     return (f'<li><img src="{root}assets/marks/{r["project"]}.svg" alt="" width="36" height="36">'
             f'<a href="{html.escape(r["url"])}">{r["name"]} {html.escape(r["version"])}</a>'
             f'<time datetime="{r["date"].date().isoformat()}">{boreale.day(r["date"], language)}</time>'
             # The notes are in English: their lede only on the English page.
-            + (f'<p>{html.escape(r["summary"])}</p>' if lede and r["summary"] and language == "en-US" else "") + "</li>")
-
-
-def news(found: list, language: str, catalog: dict, root: str) -> str:
-    """The home page's latest releases, or nothing without any."""
-    if not found:
-        return ""
-    items = "".join(release(r, language, root, lede=False) for r in found[:RELEASES_SHOWN])
-    return (f'<section class="section split" id="releases">\n    <div class="section-head">\n'
-            f'      <h2>{catalog["news_title"]}</h2>\n'
-            f'      <p><a href="{root}{folder(language)}news/">{catalog["news_all"]}</a></p>\n    </div>\n'
-            f'    <ul class="releases">{items}</ul>\n  </section>')
+            + (f'<p>{html.escape(r["summary"])}</p>' if r["summary"] and language == "en-US" else "") + "</li>")
 
 
 def changelog(found: list, language: str, catalog: dict, root: str, only: str = "") -> str:
-    """The news page: each project's releases (the same data as feed.atom
-    and the home page), the newest first, as the home page's list; one
+    """The news page: each project's releases (the same data as feed.atom),
+    the newest first; one
     project's alone on its own page (`only`). A project with none says so;
     the notes' lede is English, so only on the English page."""
     sections = []
@@ -444,9 +439,8 @@ def page(language: str, catalog: dict, body: str, root: str, url: str, title: st
         values["places"] = village.places(names, {key: catalog[f"sites_{key}"] for key in village.ORDER},
                                           {key: values[f"{key}_url"] for key in village.ORDER}, catalog["sites_label"])
         values["finder"] = finder(language, catalog, root, latest)
-        values["path"] = path_of_a_game(language, catalog, root)
+        values["evening"] = evening(language, catalog, root, latest)
         values["pg_facts"] = landscape.facts([(catalog[f"pg_{n}"], catalog[f"pg_{n}_text"]) for n in (1, 2, 3)], phone="swipe")
-        values["ha_rows"] = landscape.rows([(catalog[f"ha_{n}"], catalog[f"ha_{n}_text"]) for n in (1, 2, 3)], phone="fold")
         for key in SHOTS:
             values[f"{key}_shot_figure"] = shot(key, language, catalog, root, "console" if key == "playguard" else "")
     if path == "forks/":
@@ -454,7 +448,6 @@ def page(language: str, catalog: dict, body: str, root: str, url: str, title: st
         values["forks"] = forks(catalog)
         values["forks_why"] = landscape.rows([(catalog[f"forks_why_{n}"], catalog[f"forks_why_{n}_text"]) for n in (1, 2, 3, 4)])
     values["audience"] = BOREALE.audience(root)
-    values["news"] = news(found, language, catalog, root)
     news_of = path.split("/")[1] if path.startswith("news/") and path != "news/" else ""
     values["changelog"] = changelog(found, language, catalog, root, news_of) if path.startswith("news/") else ""
     values["news_heading"] = (f'{PROJECTS[news_of]["name"]} · {catalog["news_eyebrow"]}' if news_of
