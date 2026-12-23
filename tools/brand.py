@@ -13,17 +13,15 @@ renders the PNGs, python3 tools/sync_branding.py copies them into the projects.
 from __future__ import annotations
 
 import html
-import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BRANDING = ROOT / "branding"
-# What the sites say under their name, by language (`schema` 1): the texts of the social previews in each language.
-TAGLINES: dict[str, dict[str, str]] = {
-    k: v for k, v in json.loads((ROOT / "tools" / "social_taglines.json").read_text(encoding="utf-8")).items() if isinstance(v, dict)
-}
+# The projects with a site: the picture of a shared link to it is the site's own, drawn from its home page in each
+# language (boreale-site's tools/share_images.py), and their repository's social preview is that picture too.
+SITED = ("boreale", "playguard", "pulka", "aurore", "ha", "atlas", "lantern", "sdk", "bridge")
 
 # The colours (branding/README.md, "The colours").
 ABYSS, NIGHT, SNOW, MIST = "#0B1424", "#0E1A33", "#E8EEF7", "#A9B6CC"
@@ -69,7 +67,8 @@ def pulka(ink: str, sled: str, t: int = 0) -> str:
 
 
 # Each project: its name, its wordmark, what it does (the banner's line, the
-# social preview's), what it has (the social preview's last line), and its
+# social preview's), what it has (the social preview's last line, for
+# a project without a site), and its
 # icon: the frame, the aurora's line, the mountains or not, the drawing in snow
 # (lit by a soft glow unless glow is False). A tool (tool=True) is a part of
 # the products, not a brand of its own: a mark, a banner and a social preview
@@ -81,21 +80,18 @@ PROJECTS: dict[str, dict] = {
     "boreale": dict(
         name="Boréale",
         tagline="Homebrew for the long nights",
-        features="PlayGuard · Pulka · Aurore · Atlas · Lantern · Boréale for HA",
         frame=CIRCLE, line=LOW, mountains=True,
         glyph=snow("M128 64 C 132 90, 138 96, 160 100 C 138 104, 132 110, 128 136 C 124 110, 118 104, 96 100 C 118 96, 124 90, 128 64 Z"),
     ),
     "playguard": dict(
         name="PlayGuard", console=0.5,
         tagline="Nintendo Switch parental controls, right on the console",
-        features="Play-time limits · PIN · Restrictions · Activity · Network clock",
         frame=SHIELD, line=LOW, mountains=True,
         glyph=snow("M107.84 102 L 154.88 130 L 107.84 158 Z", 8),
     ),
     "pulka": dict(
         name="Pulka", console=0.62,
         tagline="Your game library, on the console",
-        features="Browse · Install · Pause and resume · Your own server",
         frame=SQUARE, line=HIGH, mountains=False, scale=0.86,
         glyph=pulka(SNOW, "url(#i-colour)"),
     ),
@@ -113,13 +109,11 @@ PROJECTS: dict[str, dict] = {
     "aurore": dict(
         name="Aurore",
         tagline="A Switch-like interface for your app, on every screen",
-        features="Android · iOS · Windows · macOS · Linux · PS4 · PS Vita · Nintendo Switch · New 3DS",
         frame=SQUARE, line=LOW, mountains=True, glyph="",
     ),
     "ha": dict(
         name="Boréale for HA",
         tagline="Your Switch homebrews, at home",
-        features="Play time · Limits · Extra time · Bedtime · Statistics · Local MQTT",
         frame=HOUSE, line=HIGH, mountains=False, scale=0.8,
         glyph=(
             f'<rect x="74" y="124" width="108" height="62" rx="14" fill="none" stroke="{SNOW}" stroke-width="10"/>'
@@ -129,7 +123,6 @@ PROJECTS: dict[str, dict] = {
     "atlas": dict(
         name="Atlas",
         tagline="A map of every game, on every platform",
-        features="Renown · Trends · Games alike · What comes next · Open data, every day",
         frame=SQUARE, line=HIGH, mountains=False, scale=0.8,
         glyph=(
             snow("M70 88 L 104 76 L 152 92 L 186 80 L 186 172 L 152 184 L 104 168 L 70 180 Z M104 76 L 104 168 M152 92 L 152 184", 12, fill=False)
@@ -139,7 +132,6 @@ PROJECTS: dict[str, dict] = {
     "lantern": dict(
         name="Lantern",
         tagline="One protocol between your homebrews and your own server",
-        features="Open protocol · Specification · SDK · Bridge · Any server",
         frame=SQUARE, line=HIGH, mountains=False, scale=0.8,
         glyph=(
             snow("M114 78 A 14 14 0 0 1 142 78", 10, fill=False)
@@ -152,7 +144,6 @@ PROJECTS: dict[str, dict] = {
     "sdk": dict(
         name="Lantern SDK",
         tagline="Speak Lantern from your homebrew, in six languages",
-        features="C++23 · C · Python · TypeScript · Rust · Go · Conformance tests",
         frame=SQUARE, line=HIGH, mountains=False, scale=0.8,
         glyph=(
             '<g transform="translate(-10 0)">' + snow("M104 84 A 12 12 0 0 1 128 84", 9, fill=False)
@@ -166,7 +157,6 @@ PROJECTS: dict[str, dict] = {
     "bridge": dict(
         name="Lantern Bridge",
         tagline="Your Ownfoil, AeroFoil or Tinfoil library, spoken in Lantern",
-        features="Ownfoil · AeroFoil · Tinfoil shops · Plain folders · Read-only",
         frame=SQUARE, line=HIGH, mountains=False, scale=0.8,
         glyph=(
             snow("M80 150 Q 128 84 176 150", 12, fill=False)
@@ -430,21 +420,13 @@ def banner(key: str) -> str:
 """
 
 
-# The social previews in the sites' languages (tools/social_taglines.json): the line under the name is the site's own,
-# set in Sora where Sora has the letters and in Noto Sans (CJK for Japanese, Korean and Chinese) where it has not.
-SOCIAL_FONTS = {
-    "ja": "'Noto Sans CJK JP'", "ko": "'Noto Sans CJK KR'", "zh-Hans": "'Noto Sans CJK SC'", "zh-Hant": "'Noto Sans CJK TC'",
-}
-
-
-def social(key: str, tagline: str | None = None, language: str | None = None) -> str:
+def social(key: str) -> str:
     p = PROJECTS[key]
-    line = html.escape(tagline if tagline is not None else p["tagline"], quote=False)
-    face = "Sora" if language is None else f"Sora, {SOCIAL_FONTS.get(language, chr(39) + 'Noto Sans' + chr(39))}"
+    line = html.escape(p["tagline"], quote=False)
     wave = "M0 330 C 220 220, 440 360, 700 270 S 1100 180, 1280 230"
     pill = "" if key == "boreale" else by_boreale(1240, 572, p.get("tool", False))
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
-  <!-- {p["name"]}'s social preview (1280 × 640: GitHub's Settings › General, the site's og:image), written by tools/brand.py: the aurora's curtain over the night, the icon, the name, what it does, what it has, and Boréale's pill. Sora. -->
+  <!-- {p["name"]}'s social preview (1280 × 640: GitHub's Settings › General), written by tools/brand.py: the aurora's curtain over the night, the icon, the name, what it does, what it has, and Boréale's pill. Sora. -->
   <defs>
     <linearGradient id="s-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1020"/><stop offset="1" stop-color="#141B2E"/></linearGradient>
     <linearGradient id="s-word" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{AURORA}"/><stop offset="0.55" stop-color="{ICE}"/><stop offset="1" stop-color="{VIOLET}"/></linearGradient>
@@ -471,7 +453,7 @@ def social(key: str, tagline: str | None = None, language: str | None = None) ->
   <g clip-path="url(#s-tile)"><svg x="560" y="110" width="160" height="160" viewBox="0 0 256 256">{inner(icon(key), "i")}</svg></g>
   <text x="640" y="400" text-anchor="middle" font-family="Sora" font-weight="700" font-size="104" letter-spacing="-2.5" fill="{SNOW}">{p["name"]}</text>
   <rect x="580" y="424" width="120" height="5" rx="2.5" fill="url(#s-word)"/>
-  <text x="640" y="484" text-anchor="middle" font-family="{face}" font-size="30" fill="{MIST}">{line}</text>
+  <text x="640" y="484" text-anchor="middle" font-family="Sora" font-size="30" fill="{MIST}">{line}</text>
   <text x="640" y="548" text-anchor="middle" font-family="Sora" font-size="22" fill="#6F7E99">{p["features"]}</text>
   {pill}
 </svg>
@@ -569,9 +551,8 @@ def outputs() -> dict[Path, str]:
             files[d / "mark-mono-white.svg"] = mark_mono(key, "#FFFFFF", "white")
             files[d / "mark-mono-black.svg"] = mark_mono(key, "#000000", "black")
         files[d / "banner.svg"] = banner(key)
-        files[d / "social-preview.svg"] = social(key)
-        for language, tagline in TAGLINES.get(key, {}).items():
-            files[d / "social" / f"{language}.svg"] = social(key, tagline, language)
+        if key not in SITED:
+            files[d / "social-preview.svg"] = social(key)
     return files
 
 

@@ -1,6 +1,6 @@
 # Boréale's brand
 
-The look shared by Boréale and its projects, kept here once: every project's mark, icon, wordmarks, README banner and social preview, from one set of templates, copied into the projects' repositories from here.
+The look shared by Boréale and its projects, kept here once: every project's mark, icon, wordmarks and README banner, from one set of templates, copied into the projects' repositories from here.
 
 ## The kit
 
@@ -13,16 +13,16 @@ One folder per product: `boreale`, `playguard`, `pulka`, `aurore`, `ha` (Boréal
 | `mark.svg` | **Drawn by hand.** The frame and the drawing, flat | Headers, site menus, cards, favicons, the banner |
 | `mark-small.svg` | The mark under 24 px: a heavier frame and drawing, no aurora | Favicons (`favicon.ico` is drawn from it) |
 | `mark-mono-white.svg`, `mark-mono-black.svg` | The mark in one ink, the night left empty | What prints or engraves one colour; Android's themed icon; Home Assistant's monochrome icons |
-| `icon.svg` | The mark's frame around a night sky: the aurora's curtain and line, the mountains for some, the drawing in snow with a soft glow. Full-bleed | App, store and touch icons; the console's where there is no `icon-console.svg`, the social preview |
+| `icon.svg` | The mark's frame around a night sky: the aurora's curtain and line, the mountains for some, the drawing in snow with a soft glow. Full-bleed | App, store and touch icons; the console's where there is no `icon-console.svg` |
 | `icon-console.svg` | Switch homebrews only (PlayGuard, Pulka, Sillage): the night sky and the aurora over the whole square, the mark lifted by a shadow, the name in Sora 700 beneath, as the console's other homebrews show theirs. Full-bleed | The HOME menu icon (`png/icon-256.jpg`, the repository's `icon.jpg`) |
 | `wordmark.svg`, `wordmark-light.svg` | The name in Sora 700, underlined by the aurora, in snow or in night | Loading screens, on the night, on light grounds |
 | `banner.svg` | The night, the aurora, the mark, the name, what it does, "by Boréale" in a pill ("part of Boréale" for a tool) | The README's top |
-| `social-preview.svg` | The aurora's curtain, the icon, the name, what it does, what it has, "by Boréale" | GitHub's social preview (Settings › General), the site's `og:image` |
-| `png/` | All of them rendered: `icon-{1024,512,256,192}.png`, `icon-256.jpg` (the Switch's homebrew icon, from `icon-console.svg` where there is one), `apple-touch-icon.png`, `icon-tile-{512,256}.png` (rounded on a transparent ground, where nothing rounds it), `mark-{512,256}.png`, `mark-mono-{white,black}-512.png`, `wordmark{,-light}.png` (720 × 176), `banner.png` (2560 × 640), `social-preview.png` (1280 × 640) and its `social-preview.webp` (`python3 tools/social_webp.py`, a tenth of the weight, the PNG staying as the fallback), `favicon.ico` (16, 32, 48) | |
+| `social-preview.svg` | For what has no site of its own (Sillage, `kit`, `link`): the aurora's curtain, the icon, the name, what it does, what it has, "by Boréale" | GitHub's social preview (Settings › General) |
+| `png/` | All of them rendered: `icon-{1024,512,256,192}.png`, `icon-256.jpg` (the Switch's homebrew icon, from `icon-console.svg` where there is one), `apple-touch-icon.png`, `icon-tile-{512,256}.png` (rounded on a transparent ground, where nothing rounds it), `mark-{512,256}.png`, `mark-mono-{white,black}-512.png`, `wordmark{,-light}.png` (720 × 176), `banner.png` (2560 × 640), `social-preview.png` (1280 × 640) where there is a `social-preview.svg`, `favicon.ico` (16, 32, 48) | |
 
 The tools, `kit` (boreale-kit) and `link` (boreale-link), are parts of the products, not brands of their own: a mark, a banner and a social preview saying "part of Boréale", rendered to `mark-{512,256}.png`, `banner.png` and `social-preview.png`; no icon, wordmark nor favicon. `lantern` (Lantern), `sdk` (Lantern SDK) and `bridge` (Lantern Bridge) are brands with their own site (decision of 2026-11-06): icon, wordmark and favicon like the products; the menus show them, not the tools.
 
-`sdk` and `bridge` have their own site in fifteen languages, so their social preview also exists in each of them: `social/<language>.svg` (written by `tools/brand.py` from `tools/social_taglines.json`: the line under the name is the one the selector shows, taken from boreale-site's catalogs) and `png/social/<language>.jpg` (1280 × 640, rendered by `tools/export-branding.mjs`; Japanese, Korean and Chinese are set in Noto Sans CJK, Russian in Noto Sans, so those fonts must be installed where it runs: `fonts-noto-cjk` and `fonts-noto-core` on Debian). The sites' `og:image` is the one of the page's language.
+A project with a site has no social preview here: the picture of a shared link is drawn from its home page, its place at night, its name and what it is, in each of the site's languages (`site/assets/social/` in its repository, boreale-site's `tools/share_images.py`). The English one is also its repository's social preview on GitHub.
 
 Boréale's own `mark-small.svg` (the circle and the star) and `mark-mono-*.svg` are drawn by hand; the other products' are written by `tools/brand.py`. At the root, `tokens.json` (`schema` 1) and `tokens.css` hold the colours, the gradient, the fonts and the contrasts below, for the sites and the themes to read instead of copying them; `aurora-loader.svg` (the loading animation: three curtains of the gradient swaying, 3 s loop, still under `prefers-reduced-motion`, for the apps' loading and splash screens and the sites' waits); and `badge-ai.svg` ("human-led · AI-assisted", the projects' README badge linking to boreale.dev's `how/`).
 
