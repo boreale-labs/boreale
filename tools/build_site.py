@@ -215,7 +215,7 @@ def path_of_a_game(language: str, catalog: dict, root: str) -> str:
         name = (f'<a href="{SITES[key]["url"]}{folder(language)}">{SITES[key]["name"]}</a>' if key else catalog["path_library"])
         return f'<li>{mark}<h4>{name}</h4><p>{catalog[f"path_{what}_text"]}</p></li>'
 
-    return '<ol class="path">' + "".join(step(*one) for one in PATH) + "</ol>"
+    return '<ol class="path swipe">' + "".join(step(*one) for one in PATH) + "</ol>"
 
 
 def shot(name: str, language: str, catalog: dict, root: str, frame: str = "") -> str:
@@ -394,8 +394,8 @@ def page(language: str, catalog: dict, body: str, root: str, url: str, title: st
                                           {key: values[f"{key}_url"] for key in village.ORDER}, catalog["sites_label"])
         values["finder"] = finder(language, catalog, root, latest)
         values["path"] = path_of_a_game(language, catalog, root)
-        values["pg_facts"] = landscape.facts([(catalog[f"pg_{n}"], catalog[f"pg_{n}_text"]) for n in (1, 2, 3)])
-        values["ha_rows"] = landscape.rows([(catalog[f"ha_{n}"], catalog[f"ha_{n}_text"]) for n in (1, 2, 3)])
+        values["pg_facts"] = landscape.facts([(catalog[f"pg_{n}"], catalog[f"pg_{n}_text"]) for n in (1, 2, 3)], phone="swipe")
+        values["ha_rows"] = landscape.rows([(catalog[f"ha_{n}"], catalog[f"ha_{n}_text"]) for n in (1, 2, 3)], phone="fold")
         for key in SHOTS:
             values[f"{key}_shot_figure"] = shot(key, language, catalog, root, "console" if key == "playguard" else "")
     values["audience"] = BOREALE.audience(root)

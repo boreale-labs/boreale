@@ -83,7 +83,8 @@
 }
 @media (max-width: 640px) {
   .finder ul { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .finder a { grid-template-columns: 44px minmax(0, 1fr); gap: 2px 16px; padding: 10px 0; }
+  .finder > section { gap: 4px; padding: 20px 0 12px; }
+  .finder a { grid-template-columns: 44px minmax(0, 1fr); gap: 2px 16px; padding: 8px 0; }
   .finder img { width: 44px; height: 44px; }
 }
 
@@ -94,7 +95,7 @@
 .section-head .actions { margin-top: 10px; }
 /* On a phone, a section's two buttons share a line when they can: only the
    opening's and the close's take one each. */
-@media (max-width: 480px) { main .section:not(.ground *) .actions { gap: 10px; } main .section:not(.ground *) .actions .button { flex: 1 1 auto; padding-inline: 16px; } }
+@media (max-width: 480px) { main .section:not(.ground *) .actions { gap: 10px; } main .section:not(.ground *) .actions .button { flex: 1 1 auto; padding-inline: 13px; } }
 
 /* ---- From a server to the console, in four steps on one line of light. */
 .path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 40px); padding: 0; list-style: none; }
@@ -118,6 +119,14 @@
   .path li:not(:last-child)::before { top: 68px; bottom: -20px; left: 20px; right: auto; width: 2px; height: auto; }
   .path li:not(:last-child)::after { top: auto; bottom: -20px; left: 17px; right: auto; }
 }
+/* On a phone, the line goes on past the screen's edge: a row to swipe through. */
+@media (max-width: 600px) {
+  .path.swipe { grid-template-columns: none; grid-auto-columns: min(62%, 260px); gap: 20px; }
+  .path.swipe li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .path.swipe li > :first-child { grid-row: auto; margin: 0 0 8px -7px; }
+  .path.swipe li:not(:last-child)::before { top: 27px; bottom: auto; left: 62px; right: -8px; width: auto; height: 2px; }
+  .path.swipe li:not(:last-child)::after { top: 24px; bottom: auto; left: auto; right: -8px; }
+}
 @media (hover: hover) { .path h4 a:hover { text-decoration-color: currentcolor; } }
 
 /* ---- Under Aurore, what else there is to build with. */
@@ -126,6 +135,8 @@
 .pair img { grid-row: 1 / span 2; }
 .pair strong { font: 600 1.1875rem/1.35 var(--display); letter-spacing: -0.02em; text-decoration: underline transparent; text-underline-offset: 0.2em; }
 .pair span { color: var(--muted); }
+/* Both are in the list at the top of the page, which a phone has just scrolled past. */
+@media (max-width: 600px) { .pair { display: none; } }
 @media (hover: hover) { .pair a:hover strong { text-decoration-color: currentcolor; } }
 
 /* ---- Releases: the home page's latest, and news/. */
