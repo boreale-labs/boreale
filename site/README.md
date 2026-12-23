@@ -37,7 +37,7 @@ From 1000 px, each place is a link to its project's site, laid over the drawing 
 
 `assets/shots/<language's folder>/<app>-<theme>.webp`, in the fifteen languages and both themes, made-up games only; `-phone-` ones are the part of the screen a phone shows, large enough to be read.
 
-- PlayGuard's (1600×900) and Pulka's (1280×720), with their phone cuts (800×700), come from their web simulators, as `library/boreale-site/tools/capture_shots.py --language all --phone` takes them, here from a browser at twice the size (`device_scale_factor=2`) so that they stay sharp on a dense screen.
+- PlayGuard's (1600×900) and Pulka's (1280×720), with their phone cuts (800×700), come from their web simulators, as `library/boreale-site/tools/capture_shots.py --language all --phone` takes them, here from a browser at twice the size (`device_scale_factor=2`) so that they stay sharp on a dense screen. PlayGuard's wide ones are its own site's `today-<theme>.webp`, copied: the same screen on both sites, with nothing left to set.
 - Aurore's (1280×720) is its demo's first tab, `https://aurore.boreale.dev/demo/?lang=<code>&variant=<light|dark>&simulate=none`, once the focus is in the page.
 
 Take them again when a screen they show has changed. Their sizes are `SHOTS`' in `tools/build_site.py`.

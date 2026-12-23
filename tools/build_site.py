@@ -87,6 +87,10 @@ PROJECTS = {
     "aurore": {"name": "Aurore", "repo": "Aurore", "site": "https://aurore.boreale.dev/",
                "try": "https://aurore.boreale.dev/demo/"},
 }
+# The latest version of each of Boréale's sites, for the menu and the home
+# page's list: the projects above are not the only ones with releases
+# (main() reads them).
+VERSIONS = {}
 # The languages of Aurore's demo menu (web/page/index.html): for another one,
 # the demo opens in the browser's language.
 DEMO_LANGUAGES = {"fr", "de", "es", "it", "nl", "pt-BR", "ru", "ja", "ko", "zh-Hans", "zh-Hant"}
@@ -189,7 +193,7 @@ def finder(language: str, catalog: dict, root: str, latest: dict) -> str:
     words), and what it does for them."""
     def entry(key):
         site = SITES[key]
-        if key in latest and not site["status"]:
+        if key in latest and site["status"] in (None, "soon"):  # "soon" is only until a release is out
             state = f'<span class="state">{html.escape(latest[key])}</span>'
         elif site["status"]:
             state = f'<span class="state {site["status"]}">{catalog["sites_" + site["status"]]}</span>'
@@ -335,6 +339,7 @@ def page(language: str, catalog: dict, body: str, root: str, url: str, title: st
     latest = {}
     for r in found:
         latest.setdefault(r["project"], r["version"])
+    latest = {**VERSIONS, **latest}
     for key, one in SITES.items():
         values[f"{key}_url"] = one["url"] + folder(language)
     for key in PROJECTS:
@@ -448,10 +453,12 @@ def security(now: datetime) -> str:
 
 
 def main() -> None:
+    global VERSIONS
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     out = Path(sys.argv[1])
     found = releases()  # first: a strict build that fails leaves <out-dir> as it was
+    VERSIONS = boreale.latest_versions()
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(SITE / "assets", out / "assets")

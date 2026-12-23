@@ -171,7 +171,7 @@
   "atlas_card": "Atlas, de gegevens van de games",
   "atlas_card_text": "De games van elk platform als gewone JSON-bestanden, vrij te gebruiken: elke week opnieuw gemaakt, met dagelijkse trends.",
   "sdk_card": "Lantern SDK, de bibliotheken",
-  "sdk_card_text": "Client en server voor het protocol, gelijk in acht programmeertalen. Binnenkort.",
+  "sdk_card_text": "Client en server voor het protocol, gelijk in acht programmeertalen.",
   "faq_title": "Voordat je begint",
   "faq_need": "Wat heb ik nodig voor de apps?",
   "faq_need_text": "Een Nintendo Switch met custom firmware (Atmosphère), op eigen risico. Om PlayGuard of Pulka te proberen: elke browser, want beide hebben een simulator.",

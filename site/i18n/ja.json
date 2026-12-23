@@ -171,7 +171,7 @@
   "atlas_card": "Atlas：ゲームのデータ",
   "atlas_card_text": "あらゆる機種のゲームを、自由に使えるシンプルな JSON ファイルで。毎週作り直し、トレンドは毎日更新。",
   "sdk_card": "Lantern SDK：ライブラリ",
-  "sdk_card_text": "プロトコルのクライアントとサーバー。8 つのプログラミング言語で同じ動作。近日公開。",
+  "sdk_card_text": "プロトコルのクライアントとサーバー。8 つのプログラミング言語で同じ動作。",
   "faq_title": "はじめる前に",
   "faq_need": "アプリを使うには何が必要ですか？",
   "faq_need_text": "カスタムファームウェア（Atmosphère）を入れた Nintendo Switch が必要です。自己責任でお使いください。PlayGuard と Pulka にはシミュレーターがあり、試すだけならどのブラウザでもかまいません。",
