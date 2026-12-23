@@ -9,7 +9,8 @@ repositories, at the paths each one reads them from.
 ~/src/boreale-ha…). Run python3 tools/brand.py and node tools/export-branding.mjs
 first. What a repository draws only for itself (PlayGuard's store pictures,
 the Home Assistant logos, Aurore's platform icons, drawn from its icon by its
-tools/render_icons.mjs) stays its own.
+tools/render_icons.mjs) stays its own. The READMEs' banners in GitHub's two
+themes are drawn by boreale-site's tools/readme_banner.py.
 """
 from __future__ import annotations
 
@@ -49,7 +50,6 @@ TARGETS: dict[str, dict[str, str]] = {
         "images/favicon.ico": "playguard/png/favicon.ico",
         "images/icon-192.png": "playguard/png/icon-192.png",
         "images/icon-512.png": "playguard/png/icon-512.png",
-        ".github/readme/banner.png": "playguard/png/banner.png",
     },
     "Pulka": {
         "branding/icon.svg": "pulka/icon.svg",
@@ -80,7 +80,6 @@ TARGETS: dict[str, dict[str, str]] = {
         ".github/branding/mark-mono-white.svg": "aurore/mark-mono-white.svg",
         ".github/branding/icon.png": "aurore/png/icon-256.png",
         ".github/branding/favicon.ico": "aurore/png/favicon.ico",
-        ".github/readme/banner.png": "aurore/png/banner.png",
     },
     "boreale-ha": {
         "branding/icon.svg": "ha/icon.svg",
@@ -88,24 +87,10 @@ TARGETS: dict[str, dict[str, str]] = {
         "custom_components/boreale/brand/icon.png": "ha/png/icon-tile-256.png",
         "custom_components/boreale/brand/icon@2x.png": "ha/png/icon-tile-512.png",
         ".github/readme/icon.png": "ha/png/icon-tile-512.png",
-        ".github/readme/banner.png": "ha/png/banner.png",
         **site_icons("ha", "site/assets"),
     },
     "Atlas": {
-        ".github/readme/banner.png": "atlas/png/banner.png",
         **site_icons("atlas", "site/assets"),
-    },
-    "lantern-sdk": {
-        ".github/readme/banner.png": "sdk/png/banner.png",
-    },
-    "lantern-bridge": {
-        ".github/readme/banner.png": "bridge/png/banner.png",
-    },
-    "boreale-kit": {
-        ".github/readme/banner.png": "kit/png/banner.png",
-    },
-    "boreale-link": {
-        ".github/readme/banner.png": "link/png/banner.png",
     },
 }
 
