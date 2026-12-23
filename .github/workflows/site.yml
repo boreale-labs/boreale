@@ -37,8 +37,8 @@ jobs:
       timeout_minutes: 25
       layout_timeout_minutes: 15
       browsers: '["chromium", "firefox", "webkit"]'
-      # Every page on a phone; the home page and the longest languages' on the other screens too.
-      wide: '["", "de/", "ja/", "ru/"]'
+      # Every page on a phone; the English pages and the longest languages' home page on the other screens too.
+      wide: '["", "de/", "ja/", "ru/", "brand/", "how/", "legal/", "news/", "support/"]'
       axe_english: true   # the fifteen languages share their markup
       github_token: true   # the projects' releases, without the API's anonymous limit
       # On main, releases GitHub cannot give fail the build: the site
