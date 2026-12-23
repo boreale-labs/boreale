@@ -28,8 +28,8 @@
   .places ul { margin: 0; padding: 0; list-style: none; }
   .places li { position: absolute; translate: -50% 0; }
   .places a { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-radius: 18px; color: var(--text); text-align: center; text-decoration: none; pointer-events: auto; }
-  .places strong { padding: 4px 12px; border-radius: 999px; font: 600 15px/1.4 var(--body); white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
-  .places small { position: absolute; top: calc(100% + 6px); width: max-content; max-width: 220px; font-size: 14px; line-height: 1.4; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+  .places strong { padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 40%, transparent); font: 600 15px/1.4 var(--body); white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
+  .places small { position: absolute; top: calc(100% + 6px); width: max-content; max-width: 240px; padding: 4px 10px; border-radius: 10px; background: color-mix(in srgb, var(--bg) 78%, transparent); font-size: 14px; line-height: 1.4; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
   .places a:is(:hover, :focus-visible) strong { background: var(--action); color: var(--action-text); }
   .places a:is(:hover, :focus-visible) small { opacity: 1; }
   .to-bridge { left: 14.93%; top: 59%; width: 24%; height: 24%; }
@@ -61,6 +61,11 @@
   .at-ha .s-window, .at-bridge .s-window { animation-delay: 1.05s; }
   .at-sdk .s-window { animation-delay: 1.2s; }
 }
+
+/* The house's window upstairs: lit now and then, for as long as somebody is there. */
+.at .upstairs { opacity: 0; animation: none; }
+.scene.live .at .upstairs { animation: v-upstairs 26s linear infinite; }
+@keyframes v-upstairs { 0%, 24% { opacity: 0; } 25%, 71% { opacity: 1; } 72%, 100% { opacity: 0; } }
 
 /* ---- Every project, by what a visitor comes for. */
 .finder > section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 8px 32px; padding: 28px 0; border-top: 1px solid var(--line); }
