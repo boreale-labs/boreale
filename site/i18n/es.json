@@ -53,7 +53,7 @@
   "aurore_try_label": "Su demo en el navegador",
   "code_label": "Código",
   "atlas_kind": "Datos abiertos",
-  "atlas_text": "Datos abiertos sobre los juegos de todas las plataformas, de la Switch a Steam, GOG y Xbox, y los vínculos entre los identificadores de un juego de una tienda a otra. Simples archivos JSON, actualizados cada día. Pulka lee los de la Switch.",
+  "atlas_text": "Datos abiertos sobre los juegos de todas las plataformas, de la Switch a Steam, GOG y Xbox, y los vínculos entre los identificadores de un juego de una tienda a otra. Simples archivos JSON, rehechos cada semana, con las tendencias cada día. Pulka lee los de la Switch.",
   "atlas_try_label": "Explorar los datos",
   "lantern_kind": "Protocolo abierto",
   "lantern_text": "Un protocolo abierto y versionado, REST y JSON, entre los homebrews de consola y los servidores de bibliotecas que cada uno tiene en casa para sus propios juegos: explorar, descargar con verificación SHA-256, guardar copias de partidas y trucos. Incluye esquemas JSON, una suite de conformidad y un servidor de referencia. La especificación bajo CC BY 4.0, el resto bajo MIT.",

@@ -53,7 +53,7 @@
   "aurore_try_label": "在瀏覽器中查看展示",
   "code_label": "程式碼",
   "atlas_kind": "開放資料",
-  "atlas_text": "關於所有平台遊戲的開放資料，從 Switch 到 Steam、GOG 和 Xbox，以及同一款遊戲在各商店 ID 之間的連結。簡單的 JSON 檔案，每天更新。Pulka 讀取其中 Switch 的檔案。",
+  "atlas_text": "關於所有平台遊戲的開放資料，從 Switch 到 Steam、GOG 和 Xbox，以及同一款遊戲在各商店 ID 之間的連結。簡單的 JSON 檔案，每週重新產生，熱門趨勢每天更新。Pulka 讀取其中 Switch 的檔案。",
   "atlas_try_label": "瀏覽資料",
   "lantern_kind": "開放協定",
   "lantern_text": "主機自製軟體與人們在家中為自己的遊戲執行的遊戲庫伺服器之間一份開放、具版本的 REST 與 JSON 協定：瀏覽遊戲庫，帶 SHA-256 檢查地下載，保存存檔備份和金手指。附帶 JSON Schema、一致性測試套件和參考伺服器。規格採用 CC BY 4.0，其餘採用 MIT。",

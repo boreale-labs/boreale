@@ -53,7 +53,7 @@
   "aurore_try_label": "ブラウザでデモを見る",
   "code_label": "コード",
   "atlas_kind": "オープンデータ",
-  "atlas_text": "Switch から Steam、GOG、Xbox まで、あらゆるプラットフォームのゲームのオープンデータと、ストアをまたいでゲームの ID を結ぶリンク。毎日更新される、シンプルな JSON ファイルです。Pulka は Switch のファイルを読みます。",
+  "atlas_text": "Switch から Steam、GOG、Xbox まで、あらゆるプラットフォームのゲームのオープンデータと、ストアをまたいでゲームの ID を結ぶリンク。毎週作り直され、トレンドは毎日更新される、シンプルな JSON ファイルです。Pulka は Switch のファイルを読みます。",
   "atlas_try_label": "データを見る",
   "lantern_kind": "オープンプロトコル",
   "lantern_text": "ゲーム機の homebrew と、自分のゲームのために自宅で動かすライブラリサーバーをつなぐ、REST と JSON によるオープンでバージョン管理されたプロトコル。ライブラリを見る、SHA-256 を確認してダウンロードする、セーブとチートを保管する。JSON Schema、適合性テストスイート、リファレンスサーバー付き。仕様は CC BY 4.0、それ以外は MIT。",
