@@ -22,7 +22,10 @@ ORDER = ("bridge", "lantern", "playguard", "pulka", "ha", "sdk", "atlas", "auror
 def _place(key: str, x: float, y: float, reach: float, drawing: str) -> str:
     """A project's place, its light behind it: the one it always has, and the
     one its link turns on."""
-    return (f'<g class="at at-{key}">{landscape.glow(x, y, reach)}<g class="lit">{landscape.glow(x, y, reach * 1.5)}</g>'
+    light = landscape.glow(x, y, reach)
+    if key == "lantern":
+        light = f'<g class="s-flame">{light}</g>'
+    return (f'<g class="at at-{key}">{light}<g class="lit">{landscape.glow(x, y, reach * 1.5)}</g>'
             f'{drawing}</g>')
 
 
@@ -53,8 +56,8 @@ def _lantern(x: float) -> str:
 
 def _cabin(x: float) -> str:
     """PlayGuard's: a cabin that is all roof, its front of glass."""
-    return (f'<path class="s-steel" opacity=".16" d="M{x + 47} 352c-6-18 8-28 2-48-5-17 7-27 3-44 7 17-3 29 3 45 7 20-5 30 1 47z"/>'
-            f'<path class="s-build" d="M{x + 40} 350h17v84h-17z"/>'
+    return (landscape.smoke(x + 48, 348)
+            + f'<path class="s-build" d="M{x + 40} 350h17v84h-17z"/>'
             f'<path class="s-build" d="M{x} 340L{x - 88} {G}H{x + 88}Z"/>'
             f'<path class="s-window" d="M{x} 378L{x - 58} 474H{x + 58}Z"/>'
             f'<path class="s-build" d="M{x - 3} 376h6v64h-6zM{x - 46} 430h92v6h-92zM{x - 18} 434h36v52h-36zM{x - 40} 434h5v42h-5zM{x + 35} 434h5v42h-5z"/>'
@@ -75,7 +78,9 @@ def _house(x: float) -> str:
     return (f'<path class="s-build" d="M{x - 84} 404h168v82h-168zM{x - 38} 346h110v60h-110z"/>'
             f'<path class="s-build-2" d="M{x - 94} 396h190v9h-190zM{x - 48} 338h132v9h-132z"/>'
             f'<path class="s-window" d="M{x - 68} 422h30v40h-30zM{x - 34} 422h30v40h-30zM{x + 40} 422h28v28h-28zM{x - 24} 360h36v24h-36z"/>'
-            f'<path class="s-build-2" d="M{x + 28} 360h30v24h-30zM{x + 8} 426h22v60h-22z"/>')
+            f'<path class="s-build-2" d="M{x + 28} 360h30v24h-30zM{x + 8} 426h22v60h-22z"/>'
+            # Upstairs, somebody comes and goes (site.css).
+            f'<path class="s-window upstairs" d="M{x + 28} 360h30v24h-30z"/>')
 
 
 def _workshop(x: float) -> str:
