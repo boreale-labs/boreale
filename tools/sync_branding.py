@@ -61,7 +61,6 @@ TARGETS: dict[str, dict[str, str]] = {
         "images/favicon.ico": "pulka/png/favicon.ico",
         "images/icon-192.png": "pulka/png/icon-192.png",
         "images/icon-512.png": "pulka/png/icon-512.png",
-        ".github/readme/banner.png": "pulka/png/banner.png",
     },
     "Sillage": {
         "branding/icon.svg": "sillage/icon.svg",
