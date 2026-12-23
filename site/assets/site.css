@@ -4,6 +4,9 @@
 
 /* ---- The village (tools/village.py): a place for each project. */
 .village { --scene-rise: 0.32; --share-zoom: 1; }
+/* On a feast's days: its boat between two names, the moon beside the constellation, and no other town than this one. */
+.village .f-town { display: none; }
+@media (min-width: 1000px) { .village { --feast-x: 1112px; --feast-y: 606px; --feast-moon-x: 1105px; --feast-moon-y: 300px; --feast-lane: 26; --feast-lake: 56; } }
 /* The share image (boreale-site's tools/share_images.py): the words are where the constellations stand. */
 .share .at-atlas, .share .at-aurore { display: none; }
 .v-line, .v-post, .v-hull, .v-link { fill: none; stroke-linecap: round; stroke-linejoin: round; }
