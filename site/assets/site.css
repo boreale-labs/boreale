@@ -65,19 +65,20 @@
 /* ---- Every project, by what a visitor comes for. */
 .finder > section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 8px 32px; padding: 28px 0; border-top: 1px solid var(--line); }
 .finder > section:last-child { border-bottom: 1px solid var(--line); }
-.finder h3 { padding-top: 24px; }
+.finder section > div { padding-block: 18px; }
+.finder h3 + p { margin-top: 8px; color: var(--muted); }
 .finder ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 0; padding: 0; list-style: none; }
 .finder a { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 18px; align-content: start; height: 100%; padding: 18px; border-radius: var(--round-card); color: var(--text); text-decoration: none; transition: background-color 0.15s; }
 .finder img { grid-row: 1 / span 2; }
 .finder .name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .finder strong { font: 600 1.1875rem/1.35 var(--display); letter-spacing: -0.02em; }
-.finder .what { color: var(--muted); }
+.finder .what { color: var(--muted); text-wrap: pretty; }
 .state { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
 .state:is(.soon, .preview, .draft, .tag) { padding: 1px 10px; border: 1px solid var(--edge); border-radius: 999px; font-size: 0.875rem; }
 @media (hover: hover) { .finder a:hover { background: var(--surface); } }
 @media (max-width: 1000px) {
   .finder > section { grid-template-columns: minmax(0, 1fr); padding: 24px 0 16px; }
-  .finder h3 { padding-top: 0; }
+  .finder section > div { padding-top: 0; }
   .finder a { padding: 14px 0; }
   .finder a:hover { background: none; }
 }
@@ -88,6 +89,45 @@
   .finder img { width: 44px; height: 44px; }
 }
 
+/* ---- A school night: four hours on one sky, which goes from the afternoon to
+   the night, from left to right, or from top to bottom on a narrow screen. The
+   last two are at night in both themes. */
+:root { --day-1: #1d3a5f; --day-2: #3a3d6b; --day-3: #6a4a6e; --day-text: var(--steel); }
+@media (prefers-color-scheme: light) { :root { --day-1: #bcd5f2; --day-2: #e4dcf0; --day-3: #f5d0c6; --day-text: #0e1a33; } }
+.evening { --to: 90deg; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 0 clamp(18px, 2.2vw, 28px); padding: clamp(24px, 3.4vw, 44px); border-radius: var(--round); background: linear-gradient(var(--to), var(--day-1), var(--day-2) 24%, var(--day-3) 47%, #4d4c80 51%, #22305a 76%, #0b1424); box-shadow: inset 0 0 0 1px var(--edge); color: #e8eef7; list-style: none; }
+#school-night .section-head p { text-wrap: balance; }
+.evening li { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 20px; }
+.evening li:nth-child(-n + 2) { color: var(--day-text); }
+.evening time { display: block; font: 600 clamp(2rem, 3.4vw, 2.75rem)/1.1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.evening h3 { margin: 14px 0 6px; font-size: 1.25rem; }
+.evening .with { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px 12px; align-items: center; align-self: start; min-height: 44px; color: inherit; text-decoration: none; }
+.evening .with img { grid-row: 1 / span 2; width: 32px; height: 32px; }
+.evening .with strong { font-weight: 600; text-decoration: underline transparent; text-underline-offset: 0.2em; }
+.evening .with .state { justify-self: start; }
+.evening li:nth-child(n + 3) a:focus-visible { outline-color: currentcolor; }
+.evening li:nth-child(n + 3) .shot-frame { background: #0b1424; }
+.evening li:nth-child(n + 3) .shot-frame::after { box-shadow: none; }
+.evening .state { color: inherit; }
+.evening .state:is(.soon, .preview, .draft) { border-color: currentcolor; }
+.evening .shot-frame { border-radius: 14px; }
+@media (hover: hover) { .evening .with:hover strong { text-decoration-color: currentcolor; } }
+@media (max-width: 1000px) {
+  .evening { --to: 180deg; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 44px; }
+  .evening li { grid-row: auto; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr); gap: 16px 32px; }
+  .evening .shot { grid-area: 1 / 2 / span 2; }
+}
+/* On a phone, a row to swipe through: each hour has its own part of the sky. */
+@media (max-width: 600px) {
+  .evening.swipe { grid-template-rows: auto auto auto; row-gap: 0; border-radius: 0; background: none; box-shadow: none; }
+  .evening.swipe li { grid-row: span 3; grid-template: subgrid / minmax(0, 1fr); gap: 16px; padding: 22px 20px; border-radius: var(--round-card); background: linear-gradient(160deg, var(--from), var(--till)); }
+  .evening .shot { grid-area: auto; }
+  .evening li:nth-child(1) { --from: var(--day-1); --till: var(--day-2); }
+  .evening li:nth-child(2) { --from: var(--day-2); --till: var(--day-3); }
+  .evening li:nth-child(3) { --from: #4d4c80; --till: #22305a; }
+  .evening li:nth-child(4) { --from: #22305a; --till: #0b1424; }
+  .evening .shot-frame { box-shadow: none; }
+}
+
 /* ---- PlayGuard: its title at the left, what it is at the right, then its
    screen, whole. */
 .opening { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px clamp(40px, 6vw, 88px); align-items: end; }
@@ -96,38 +136,6 @@
 /* On a phone, a section's two buttons share a line when they can: only the
    opening's and the close's take one each. */
 @media (max-width: 480px) { main .section:not(.ground *) .actions { gap: 10px; } main .section:not(.ground *) .actions .button { flex: 1 1 auto; padding-inline: 13px; } }
-
-/* ---- From a server to the console, in four steps on one line of light. */
-.path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 40px); padding: 0; list-style: none; }
-.path li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; }
-/* The marks have a margin of their own: they start where the text does. */
-.path li > :first-child { width: 56px; height: 56px; margin: 0 0 12px -7px; }
-.path .own { display: grid; place-items: center; border: 7px solid transparent; color: var(--text); }
-.path .own svg { box-sizing: content-box; padding: 9px; border-radius: 9px; box-shadow: inset 0 0 0 2px var(--muted); }
-.path li:not(:last-child)::before { content: ""; position: absolute; top: 27px; left: 62px; right: calc(clamp(20px, 3vw, 40px) * -1 + 16px); height: 2px; border-radius: 2px; background: var(--accent); }
-.path li:not(:last-child)::after { content: ""; position: absolute; top: 24px; right: calc(clamp(20px, 3vw, 40px) * -1 + 16px); width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.path h4 a { color: inherit; text-decoration-color: var(--line); }
-.path h4 { font-size: 1.1875rem; line-height: 1.35; letter-spacing: -0.02em; }
-.path p { color: var(--muted); }
-.way { grid-column: 1 / -1; padding-top: clamp(16px, 3vw, 40px); }
-.split.flip > .way { order: 2; }
-.way .section-text { margin: 12px 0 clamp(28px, 3vw, 40px); }
-@media (max-width: 720px) {
-  .path { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .path li { grid-template-columns: 49px minmax(0, 1fr); gap: 4px 18px; min-height: 84px; }
-  .path li > :first-child { grid-row: 1 / span 2; margin: 0 0 0 -7px; }
-  .path li:not(:last-child)::before { top: 68px; bottom: -20px; left: 20px; right: auto; width: 2px; height: auto; }
-  .path li:not(:last-child)::after { top: auto; bottom: -20px; left: 17px; right: auto; }
-}
-/* On a phone, the line goes on past the screen's edge: a row to swipe through. */
-@media (max-width: 600px) {
-  .path.swipe { grid-template-columns: none; grid-auto-columns: min(62%, 260px); gap: 20px; }
-  .path.swipe li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .path.swipe li > :first-child { grid-row: auto; margin: 0 0 8px -7px; }
-  .path.swipe li:not(:last-child)::before { top: 27px; bottom: auto; left: 62px; right: -8px; width: auto; height: 2px; }
-  .path.swipe li:not(:last-child)::after { top: 24px; bottom: auto; left: auto; right: -8px; }
-}
-@media (hover: hover) { .path h4 a:hover { text-decoration-color: currentcolor; } }
 
 /* ---- Under Aurore, what else there is to build with. */
 .pair { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 clamp(40px, 6vw, 88px); margin: 0; padding: 0; list-style: none; }
