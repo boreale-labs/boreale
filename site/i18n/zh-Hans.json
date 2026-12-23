@@ -171,7 +171,7 @@
   "atlas_card": "Atlas：游戏数据",
   "atlas_card_text": "各平台的游戏，以简单的 JSON 文件提供，可自由使用：每周重建，每天更新趋势。",
   "sdk_card": "Lantern SDK：开发库",
-  "sdk_card_text": "协议的客户端和服务器端，八种编程语言表现一致。即将推出。",
+  "sdk_card_text": "协议的客户端和服务器端，八种编程语言表现一致。",
   "faq_title": "开始之前",
   "faq_need": "使用这些应用需要什么？",
   "faq_need_text": "一台装有自定义固件（Atmosphère）的 Nintendo Switch，风险自负。想试用 PlayGuard 或 Pulka，任何浏览器都可以：两者都有模拟器。",

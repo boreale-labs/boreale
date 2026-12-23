@@ -171,7 +171,7 @@
   "atlas_card": "Atlas, os dados dos jogos",
   "atlas_card_text": "Os jogos de cada plataforma em simples arquivos JSON, de uso livre: refeitos toda semana, com tendências diárias.",
   "sdk_card": "Lantern SDK, as bibliotecas",
-  "sdk_card_text": "Cliente e servidor do protocolo, iguais em oito linguagens. Em breve.",
+  "sdk_card_text": "Cliente e servidor do protocolo, iguais em oito linguagens.",
   "faq_title": "Antes de começar",
   "faq_need": "O que é preciso para usar os apps?",
   "faq_need_text": "Um Nintendo Switch com firmware personalizado (Atmosphère), por sua conta e risco. Para testar o PlayGuard ou o Pulka, qualquer navegador: cada um tem seu simulador.",
