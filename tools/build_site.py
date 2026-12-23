@@ -146,8 +146,10 @@ def releases() -> list:
 def summary(notes: str) -> str:
     """A release in a few words, as plain text: the first paragraph of its
     notes (Markdown) that is only text, the projects' highlights' lede, not
-    their headings, download links (HTML), lists or quotes."""
+    their headings, download links (HTML), lists, quotes or code."""
     notes = re.sub(r"<!--.*?-->", " ", notes.replace("\r\n", "\n"), flags=re.S)
+    # Fenced code, indented under a list item included: commands, not a lede.
+    notes = re.sub(r"^[ \t]*(```|~~~).*?(^[ \t]*\1[ \t]*$|\Z)", "", notes, flags=re.S | re.M)
     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", notes)]
     text = next((p for p in paragraphs if p and not re.match(r"(#|<|>|[-*+]\s|\||!\[|---|\d+\.\s)", p)), "")
     text = re.sub(r"<[^>]+>", "", text)
