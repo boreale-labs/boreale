@@ -25,6 +25,9 @@ links (boreale-site's Site.footer()).
 site/brand.html is brand/: the shared look (the mark, the colours, the type) and the
 kit's marks and tokens to download (branding/ is their source).
 
+site/forks.html is forks/: the libraries under the apps, each a fork of someone
+else's (FORKS): what it does, what the fork changes, who wrote it.
+
 site/insights.html is insights/: a pointer to Atlas's own site
 (https://atlas.boreale.dev/, ATLAS), where PlayInsights' data now lives,
 kept so that its old links still lead somewhere.
@@ -111,7 +114,7 @@ def try_url(key: str, language: str) -> str:
 
 # The pages other than 404.html, by their path under each language's folder.
 PAGES = {"": "home.html", "support/": "support.html", "how/": "how.html", "legal/": "legal.html",
-         "insights/": "insights.html", "brand/": "brand.html", "news/": "news.html"}
+         "insights/": "insights.html", "brand/": "brand.html", "forks/": "forks.html", "news/": "news.html"}
 # Each project's releases, with its site's picture for a shared link: news/<project>/.
 PAGES.update({f"news/{key}/": "news.html" for key in PROJECTS})
 
@@ -131,6 +134,20 @@ PATH = (("library", None), ("bridge", "bridge"), ("lantern", "lantern"), ("pulka
 LIBRARY_ICON = ('<svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" '
                 'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="7" rx="2"/>'
                 '<rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>')
+
+# The libraries under Aurore and the apps, from the one that shows most: each a
+# fork of ORG's (`repo`) of someone else's project (`origin`), its authors and
+# licence as the fork's own licence file names them. What it does, what the
+# fork changes and where it is used are in the catalogs (forks_<key>...).
+FORKS = {
+    "nanovg": {"name": "NanoVG", "origin": "memononen/nanovg", "authors": "Mikko Mononen", "licence": "zlib"},
+    "stb": {"name": "stb", "origin": "nothings/stb", "authors": "Sean Barrett", "licence": None},  # two: forks_stb_licence
+    "libromfs": {"name": "libromfs", "origin": "WerWolv/libromfs", "authors": "WerWolv", "licence": "MIT"},
+    "glfw": {"name": "GLFW", "origin": "glfw/glfw", "authors": "Marcus Geelnard, Camilla Löwy", "licence": "zlib/libpng"},
+}
+# What rests on what, from the top: the catalogs' label, then the projects
+# (sites.json's keys) or the forks above.
+STACK = (("apps", ("playguard", "pulka")), ("interface", ("aurore",)), ("libraries", ("nanovg", "libromfs", "glfw")), ("beneath", ("stb",)))
 
 # The captures of the apps, in each language's folder of assets/shots/ and in
 # both themes (site/README.md, "The captures"): their size, then the phone's cut's.
@@ -216,6 +233,39 @@ def path_of_a_game(language: str, catalog: dict, root: str) -> str:
         return f'<li>{mark}<h4>{name}</h4><p>{catalog[f"path_{what}_text"]}</p></li>'
 
     return '<ol class="path swipe">' + "".join(step(*one) for one in PATH) + "</ol>"
+
+
+def stack(language: str, catalog: dict, root: str) -> str:
+    """forks/'s drawing of what rests on what: the projects lead to their
+    sites, the libraries to their part of the page."""
+    def entry(key):
+        if key in FORKS:
+            return f'<li><a href="#{key}">{FORKS[key]["name"]}</a></li>'
+        return (f'<li><a href="{SITES[key]["url"]}{folder(language)}"><img src="{root}assets/marks/{key}.svg" alt="" width="28" height="28">'
+                f'{SITES[key]["name"]}</a></li>')
+
+    return '<ol class="stack">' + "".join(
+        f'<li><h3>{catalog[f"forks_stack_{layer}"]}</h3><ul>{"".join(entry(key) for key in keys)}</ul></li>'
+        for layer, keys in STACK) + "</ol>"
+
+
+def forks(catalog: dict) -> str:
+    """forks/'s libraries, one section each: the original project first, then the fork."""
+    def section(key, fork):
+        changes = "".join(f'<li>{catalog[f"forks_{key}_{n}"]}</li>' for n in (1, 2, 3))
+        about = landscape.rows([
+            (catalog["forks_changes"], f"<ul>{changes}</ul>"),
+            (catalog["forks_used"], catalog[f"forks_{key}_used"]),
+            (catalog["forks_author"], catalog["forks_by"].replace("%authors%", fork["authors"])),
+            (catalog["forks_licence"], fork["licence"] or catalog[f"forks_{key}_licence"])])
+        return (f'<section class="section split fork" id="{key}">\n    <div class="section-head">\n'
+                f'      <h2>{catalog[f"forks_{key}_title"]}</h2>\n      <p>{catalog[f"forks_{key}_text"]}</p>\n'
+                f'      <div class="actions"><a class="button" href="https://github.com/{fork["origin"]}">'
+                f'{catalog["forks_original"].replace("%name%", fork["name"])}</a>'
+                f'<a class="button" href="https://github.com/{ORG}/{key}">{catalog["forks_ours"].replace("%name%", fork["name"])}</a></div>\n'
+                f'    </div>\n    {about}\n  </section>')
+
+    return "\n  ".join(section(key, fork) for key, fork in FORKS.items())
 
 
 def shot(name: str, language: str, catalog: dict, root: str, frame: str = "") -> str:
@@ -384,6 +434,7 @@ def page(language: str, catalog: dict, body: str, root: str, url: str, title: st
                   [(catalog["news_eyebrow"], f"{home}news/"),
                    (catalog["footer_feed"], f"{root}feed.atom", {"type": "application/atom+xml"}),
                    (catalog["nav_brand"], f"{home}brand/"),
+                   (catalog["forks_title"], f"{home}forks/"),
                    (catalog["footer_issues"], f"https://github.com/{ORG}/boreale/issues")])],
         about=[catalog["footer_made"]], fine=catalog["footer_nintendo"],
         legal=(catalog["chrome_legal"], f"{home}legal/"))
@@ -398,6 +449,10 @@ def page(language: str, catalog: dict, body: str, root: str, url: str, title: st
         values["ha_rows"] = landscape.rows([(catalog[f"ha_{n}"], catalog[f"ha_{n}_text"]) for n in (1, 2, 3)], phone="fold")
         for key in SHOTS:
             values[f"{key}_shot_figure"] = shot(key, language, catalog, root, "console" if key == "playguard" else "")
+    if path == "forks/":
+        values["forks_stack"] = stack(language, catalog, root)
+        values["forks"] = forks(catalog)
+        values["forks_why"] = landscape.rows([(catalog[f"forks_why_{n}"], catalog[f"forks_why_{n}_text"]) for n in (1, 2, 3, 4)])
     values["audience"] = BOREALE.audience(root)
     values["news"] = news(found, language, catalog, root)
     news_of = path.split("/")[1] if path.startswith("news/") and path != "news/" else ""
