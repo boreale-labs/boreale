@@ -1,9 +1,13 @@
-<main id="main" class="wrap prose">
+<section class="hero hero-inner">
     <h1>{{legal_title}}</h1>
     <p class="lede">{{legal_lede}}</p>
     {{legal_translation}}
-    <section id="privacy">
-      <h2>{{privacy_title}}</h2>
+  </section>
+</div>
+<main id="main">
+  <section class="section split" id="privacy">
+    <div class="section-head"><h2>{{privacy_title}}</h2></div>
+    <div class="text">
       <p>{{privacy_1}}</p>
       <p>{{privacy_2}}</p>
       <p>{{privacy_3}}</p>
@@ -12,18 +16,15 @@
       <p>{{privacy_playguard}}</p>
       <p>{{privacy_5}}</p>
       <p>{{privacy_4}}</p>
-    </section>
-    <section id="notice">
-      <h2>{{notice_title}}</h2>
-      <dl>
-        <dt>{{notice_publisher}}</dt>
-        <dd>{{notice_publisher_text}}</dd>
-        <dt>{{notice_host}}</dt>
-        <dd>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, {{notice_host_country}} · +1&nbsp;877&nbsp;448&nbsp;4820 · <a href="https://pages.github.com/" rel="noreferrer">pages.github.com</a></dd>
-        <dt>{{notice_contact}}</dt>
-        <dd>{{notice_contact_text}}</dd>
-        <dt>{{notice_rights}}</dt>
-        <dd>{{notice_rights_text}}</dd>
+    </div>
+  </section>
+  <section class="section split" id="notice">
+    <div class="section-head"><h2>{{notice_title}}</h2></div>
+    <dl class="rows">
+        <div><dt>{{notice_publisher}}</dt><dd>{{notice_publisher_text}}</dd></div>
+        <div><dt>{{notice_host}}</dt><dd>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, {{notice_host_country}} · +1&nbsp;877&nbsp;448&nbsp;4820 · <a href="https://pages.github.com/" rel="noreferrer">pages.github.com</a></dd></div>
+        <div><dt>{{notice_contact}}</dt><dd>{{notice_contact_text}}</dd></div>
+        <div><dt>{{notice_rights}}</dt><dd>{{notice_rights_text}}</dd></div>
       </dl>
-    </section>
-  </main>
+  </section>
+</main>

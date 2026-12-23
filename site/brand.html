@@ -1,18 +1,23 @@
-<main id="main" class="wrap prose look">
+<section class="hero hero-inner">
     <h1>{{brand_title}}</h1>
     <p class="lede">{{brand_lede}}</p>
-    <section id="mark">
-      <h2>{{brand_mark_title}}</h2>
-      <p>{{brand_mark_text}}</p>
+  </section>
+</div>
+<main id="main">
+  <section class="section split" id="mark">
+    <div class="section-head"><h2>{{brand_mark_title}}</h2></div>
+    <div class="text">
       <ul class="marks">
         <li><img src="{{root}}assets/brand/mark.svg" alt="" width="96" height="96"></li>
         <li><img src="{{root}}assets/brand/wordmark.png" alt="Boréale" width="180" height="44"></li>
         <li class="light"><img src="{{root}}assets/brand/wordmark-light.png" alt="Boréale" width="180" height="44"></li>
       </ul>
-    </section>
-    <section id="colours">
-      <h2>{{brand_colours_title}}</h2>
-      <p>{{brand_colours_text}}</p>
+      <p>{{brand_mark_text}}</p>
+    </div>
+  </section>
+  <section class="section split" id="colours">
+    <div class="section-head"><h2>{{brand_colours_title}}</h2></div>
+    <div class="text">
       <ul class="swatches">
         <li class="c-abyss"><b>Abyss</b><code>#0B1424</code></li>
         <li class="c-night"><b>Night</b><code>#0E1A33</code></li>
@@ -22,14 +27,24 @@
         <li class="c-ice"><b>Ice</b><code>#33BBFF</code></li>
         <li class="c-violet"><b>Violet</b><code>#8A5CFF</code></li>
       </ul>
+      <p>{{brand_colours_text}}</p>
       <p>{{brand_contrast}}</p>
-    </section>
-    <section id="type">
-      <h2>{{brand_type_title}}</h2>
+    </div>
+  </section>
+  <section class="section split" id="type">
+    <div class="section-head"><h2>{{brand_type_title}}</h2></div>
+    <div class="text">
+      <ul class="faces">
+        <li class="f-sora"><span>Aa</span>Sora</li>
+        <li class="f-figtree"><span>Aa</span>Figtree</li>
+        <li class="f-mono"><span>Aa</span>JetBrains Mono</li>
+      </ul>
       <p>{{brand_type_text}}</p>
-    </section>
-    <section id="files">
-      <h2>{{brand_files_title}}</h2>
+    </div>
+  </section>
+  <section class="section split" id="files">
+    <div class="section-head"><h2>{{brand_files_title}}</h2></div>
+    <div class="text">
       <p>{{brand_files_text}}</p>
       <ul class="files">
         <li><a href="{{root}}assets/brand/mark.svg" download>mark.svg</a></li>
@@ -42,5 +57,6 @@
         <li><a href="{{root}}assets/brand/tokens.json" download>tokens.json</a></li>
       </ul>
       <div class="actions"><a class="button" href="https://github.com/boreale-labs/boreale/tree/main/branding">{{brand_kit_cta}}</a></div>
-    </section>
-  </main>
+    </div>
+  </section>
+</main>

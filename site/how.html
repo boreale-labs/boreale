@@ -1,35 +1,35 @@
-<main id="main" class="wrap prose how">
+<section class="hero hero-inner">
     <h1>{{how_title}}</h1>
     <p class="lede">{{how_lede}}</p>
-    <div class="who-does">
-      <section>
-        <h2><span class="who me">JigSawFr</span>{{how_me_title}}</h2>
-        <ul>
-          <li>{{how_me_1}}</li>
-          <li>{{how_me_2}}</li>
-          <li>{{how_me_3}}</li>
-          <li>{{how_me_4}}</li>
-        </ul>
-      </section>
-      <section>
-        <h2><span class="who ai">{{how_ai_tag}}</span>{{how_ai_title}}</h2>
-        <ul>
-          <li>{{how_ai_1}}</li>
-          <li>{{how_ai_2}}</li>
-          <li>{{how_ai_3}}</li>
-          <li>{{how_ai_4}}</li>
-        </ul>
-      </section>
+  </section>
+</div>
+<main id="main">
+  <section class="section who-does">
+    <div class="card">
+      <h2>{{how_me_title}}</h2>
+      <ul>
+        <li>{{how_me_1}}</li>
+        <li>{{how_me_2}}</li>
+        <li>{{how_me_3}}</li>
+        <li>{{how_me_4}}</li>
+      </ul>
     </div>
-    <section id="promise">
-      <h2>{{how_promise_title}}</h2>
-      <dl>
-        <dt>{{how_reviewed_title}}</dt>
-        <dd>{{how_reviewed}}</dd>
-        <dt>{{how_noai_title}}</dt>
-        <dd>{{how_noai}}</dd>
-        <dt>{{how_lang_title}}</dt>
-        <dd>{{how_lang}} <a href="https://github.com/boreale-labs/boreale/issues">Issues</a></dd>
-      </dl>
-    </section>
-  </main>
+    <div class="card">
+      <h2>{{how_ai_title}}</h2>
+      <ul>
+        <li>{{how_ai_1}}</li>
+        <li>{{how_ai_2}}</li>
+        <li>{{how_ai_3}}</li>
+        <li>{{how_ai_4}}</li>
+      </ul>
+    </div>
+  </section>
+  <section class="section split" id="promise">
+    <div class="section-head"><h2>{{how_promise_title}}</h2></div>
+    <dl class="rows">
+      <div><dt>{{how_reviewed_title}}</dt><dd>{{how_reviewed}}</dd></div>
+      <div><dt>{{how_noai_title}}</dt><dd>{{how_noai}}</dd></div>
+      <div><dt>{{how_lang_title}}</dt><dd>{{how_lang}} <a href="https://github.com/boreale-labs/boreale/issues">{{footer_issues}}</a></dd></div>
+    </dl>
+  </section>
+</main>

@@ -80,7 +80,7 @@ def render(data: dict | None, catalog: dict, fallback: str) -> str:
         name = html.escape(d["name"]) if d.get("name") else "{{" + d["name_key"] + "}}"
         live = " live" if d["state"] in ("next", "bought", "tested") else ""
         out.append(f'<li><div><h3>{name}</h3><p>{{{{hw_{d["id"]}}}}}</p></div>'
-                   f'<span class="state{live}">{{{{{LABELS[d["state"]]}}}}}</span></li>')
+                   f'<span class="state tag{live}">{{{{{LABELS[d["state"]]}}}}}</span></li>')
     out.append("</ol>")
     if data and isinstance(data.get("updated"), str):
         out.append(f'<p class="updated">{catalog["hw_updated"].replace("%date%", html.escape(data["updated"]))}</p>')
