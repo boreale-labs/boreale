@@ -150,6 +150,9 @@ def summary(notes: str) -> str:
     notes = re.sub(r"<!--.*?-->", " ", notes.replace("\r\n", "\n"), flags=re.S)
     # Fenced code, indented under a list item included: commands, not a lede.
     notes = re.sub(r"^[ \t]*(```|~~~).*?(^[ \t]*\1[ \t]*$|\Z)", "", notes, flags=re.S | re.M)
+    # From "Use it" on, a release page is the same for every release (how to
+    # install, the build report): no lede there.
+    notes = re.split(r"^#{2,3} [^\n]*\bUse it\b", notes, maxsplit=1, flags=re.M)[0]
     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", notes)]
     text = next((p for p in paragraphs if p and not re.match(r"(#|<|>|[-*+]\s|\||!\[|---|\d+\.\s)", p)), "")
     text = re.sub(r"<[^>]+>", "", text)
