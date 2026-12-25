@@ -124,7 +124,7 @@ ATLAS = "https://atlas.boreale.dev/"
 # The home page's list of every project, by what brings a visitor here: the
 # catalogs' heading (and its line, *_text), then boreale-site's sites (sites.json's keys).
 FINDER = (("for_kids", ("playguard",)), ("for_server", ("pulka", "bridge")), ("for_house", ("ha",)),
-          ("for_dev", ("aurore", "sdk", "lantern", "atlas")))
+          ("for_homebrew", ("bivouac",)), ("for_dev", ("aurore", "sdk", "lantern", "atlas")))
 SITES = {s["key"]: s for _, group in BOREALE.groups for s in group}
 
 # The home page's school night: the hour, the catalogs' words (evening_*), the
