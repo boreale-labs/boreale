@@ -26,13 +26,13 @@
    own proportions. Where part of the village is out of the screen, the list
    under it does without them. */
 .places { display: none; }
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   .places { display: block; position: absolute; z-index: 1; bottom: 0; left: 50%; height: var(--scene-h); aspect-ratio: 1440 / 660; transform: translateX(-50%); pointer-events: none; }
   .places ul { margin: 0; padding: 0; list-style: none; }
   .places li { position: absolute; translate: -50% 0; }
   .places a { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-radius: 18px; color: var(--text); text-align: center; text-decoration: none; pointer-events: auto; }
-  .places strong { padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 40%, transparent); font: 600 15px/1.4 var(--body); white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
-  .places small { position: absolute; top: calc(100% + 6px); width: max-content; max-width: 240px; padding: 4px 10px; border-radius: 10px; background: color-mix(in srgb, var(--bg) 78%, transparent); font-size: 14px; line-height: 1.4; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+  .places strong { padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 40%, transparent); font: 600 0.9375rem/1.4 var(--body); white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
+  .places small { position: absolute; top: calc(100% + 6px); width: max-content; max-width: 240px; padding: 4px 10px; border-radius: 10px; background: color-mix(in srgb, var(--bg) 78%, transparent); font-size: 0.875rem; line-height: 1.4; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
   .places a:is(:hover, :focus-visible) strong { background: var(--action); color: var(--action-text); }
   .places a:is(:hover, :focus-visible) small { opacity: 1; }
   .to-bridge { left: 14.93%; top: 59%; width: 24%; height: 24%; }
@@ -84,13 +84,13 @@
 .state { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
 .state:is(.soon, .preview, .draft, .tag) { padding: 1px 10px; border: 1px solid var(--edge); border-radius: 999px; font-size: 0.875rem; }
 @media (hover: hover) { .finder a:hover { background: var(--surface); } }
-@media (max-width: 1000px) {
+@media (max-width: 62.5em) {
   .finder > section { grid-template-columns: minmax(0, 1fr); padding: 24px 0 16px; }
   .finder section > div { padding-top: 0; }
   .finder a { padding: 14px 0; }
   .finder a:hover { background: none; }
 }
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .finder ul { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .finder > section { gap: 4px; padding: 20px 0 12px; }
   .finder a { grid-template-columns: 44px minmax(0, 1fr); gap: 2px 16px; padding: 8px 0; }
@@ -119,13 +119,13 @@
 .evening .state:is(.soon, .preview, .draft) { border-color: currentcolor; }
 .evening .shot-frame { border-radius: 14px; }
 @media (hover: hover) { .evening .with:hover strong { text-decoration-color: currentcolor; } }
-@media (max-width: 1000px) {
+@media (max-width: 62.5em) {
   .evening { --to: 180deg; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 44px; }
   .evening li { grid-row: auto; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr); gap: 16px 32px; }
   .evening .shot { grid-area: 1 / 2 / span 2; }
 }
 /* On a phone, a row to swipe through: each hour has its own part of the sky. */
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   .evening.swipe { grid-template-rows: auto auto auto; row-gap: 0; border-radius: 0; background: none; box-shadow: none; }
   .evening.swipe li { grid-row: span 3; grid-template: subgrid / minmax(0, 1fr); gap: 16px; padding: 22px 20px; border-radius: var(--round-card); background: linear-gradient(160deg, var(--from), var(--till)); }
   .evening .shot { grid-area: auto; }
@@ -139,11 +139,11 @@
 /* ---- PlayGuard: its title at the left, what it is at the right, then its
    screen, whole. */
 .opening { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px clamp(40px, 6vw, 88px); align-items: end; }
-@media (max-width: 900px) { .opening { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 56.25em) { .opening { grid-template-columns: minmax(0, 1fr); } }
 .section-head .actions { margin-top: 10px; }
 /* On a phone, a section's two buttons share a line when they can: only the
    opening's and the close's take one each. */
-@media (max-width: 480px) { main .section:not(.ground *) .actions { gap: 10px; } main .section:not(.ground *) .actions .button { flex: 1 1 auto; padding-inline: 13px; } }
+@media (max-width: 30em) { main .section:not(.ground *) .actions { gap: 10px; } main .section:not(.ground *) .actions .button { flex: 1 1 auto; padding-inline: 13px; } }
 
 /* ---- Under Aurore, what else there is to build with. */
 .pair { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 clamp(40px, 6vw, 88px); margin: 0; padding: 0; list-style: none; }
@@ -152,7 +152,7 @@
 .pair strong { font: 600 1.1875rem/1.35 var(--display); letter-spacing: -0.02em; text-decoration: underline transparent; text-underline-offset: 0.2em; }
 .pair span { color: var(--muted); }
 /* Both are in the list at the top of the page, which a phone has just scrolled past. */
-@media (max-width: 600px) { .pair { display: none; } }
+@media (max-width: 37.5em) { .pair { display: none; } }
 @media (hover: hover) { .pair a:hover strong { text-decoration-color: currentcolor; } }
 
 /* ---- Releases: the home page's latest, and news/. */
@@ -190,8 +190,8 @@ h2 a { color: inherit; text-decoration-color: transparent; }
 .stack ul { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .stack a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); font: 600 1.1875rem/1.35 var(--display); letter-spacing: -0.02em; text-decoration: underline transparent; text-underline-offset: 0.2em; }
 @media (hover: hover) { .stack a:hover { text-decoration-color: currentcolor; } }
-@media (max-width: 600px) { .stack > li { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 14px 18px; } }
-@media (max-width: 600px) { .fork .actions { display: grid; grid-template-columns: minmax(0, 1fr); } } /* Alike under each library. */
+@media (max-width: 37.5em) { .stack > li { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 14px 18px; } }
+@media (max-width: 37.5em) { .fork .actions { display: grid; grid-template-columns: minmax(0, 1fr); } } /* Alike under each library. */
 .fork dd ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .fork dd li { position: relative; padding-left: 20px; }
 .fork dd li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
