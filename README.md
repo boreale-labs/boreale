@@ -21,7 +21,7 @@ This repository holds the website [boreale.dev](https://boreale.dev/?utm_source=
 | Applications | | Status |
 |---|---|---|
 | [**PlayGuard**](https://github.com/boreale-labs/PlayGuard) | Nintendo Switch parental controls, set on the console. C++. [Site](https://guard.boreale.dev/?utm_source=github&utm_medium=readme) | ![released](https://img.shields.io/badge/status-released-2EE6C0) |
-| [**Pulka**](https://github.com/boreale-labs/Pulka) | Client for a self-hosted game library, on the Switch. C++. [Site](https://shelf.boreale.dev/?utm_source=github&utm_medium=readme) | ![coming soon](https://img.shields.io/badge/status-coming%20soon-A9B6CC) |
+| [**Pulka**](https://github.com/boreale-labs/Pulka) | Client for a self-hosted game library, on the Switch. C++. [Site](https://pulka.boreale.dev/?utm_source=github&utm_medium=readme) | ![coming soon](https://img.shields.io/badge/status-coming%20soon-A9B6CC) |
 | [**Boréale for Home Assistant**](https://github.com/boreale-labs/boreale-ha) | Home Assistant integration: the console's state and limits over MQTT. Python. [Site](https://ha.boreale.dev/?utm_source=github&utm_medium=readme) | ![early preview](https://img.shields.io/badge/status-early%20preview-33BBFF) |
 | [**Lantern Bridge**](https://github.com/boreale-labs/lantern-bridge) | Serves folders, Ownfoil, AeroFoil, RomM or a Tinfoil shop over Lantern. Python, Docker. [Site](https://bridge.lantern.boreale.dev/?utm_source=github&utm_medium=readme) | ![coming soon](https://img.shields.io/badge/status-coming%20soon-A9B6CC) |
 
@@ -35,7 +35,7 @@ This repository holds the website [boreale.dev](https://boreale.dev/?utm_source=
 | [**Atlas**](https://github.com/boreale-labs/Atlas) | Open data on games per platform, as JSON files, with an explorer. [Site](https://atlas.boreale.dev/?utm_source=github&utm_medium=readme) | ![early preview](https://img.shields.io/badge/status-early%20preview-33BBFF) |
 
 > [!NOTE]
-> The Switch apps need a console with custom firmware (Atmosphère), at your own risk. [PlayGuard](https://guard.boreale.dev/simulator/?utm_source=github&utm_medium=readme) and [Pulka](https://shelf.boreale.dev/simulator/?utm_source=github&utm_medium=readme) have a simulator that runs in a browser. None of the projects supports a service that distributes games without the rights to do so.
+> The Switch apps need a console with custom firmware (Atmosphère), at your own risk. [PlayGuard](https://guard.boreale.dev/simulator/?utm_source=github&utm_medium=readme) and [Pulka](https://pulka.boreale.dev/simulator/?utm_source=github&utm_medium=readme) have a simulator that runs in a browser. None of the projects supports a service that distributes games without the rights to do so.
 
 ## In this repository
 

@@ -84,8 +84,8 @@ SUMMARY_LENGTH = 280  # a release's lede, at most (feed.atom, news/)
 PROJECTS = {
     "playguard": {"name": "PlayGuard", "repo": "PlayGuard", "site": "https://guard.boreale.dev/",
                   "try": "https://guard.boreale.dev/simulator/"},
-    "pulka": {"name": "Pulka", "repo": "Pulka", "site": "https://shelf.boreale.dev/",
-                  "try": "https://shelf.boreale.dev/simulator/"},
+    "pulka": {"name": "Pulka", "repo": "Pulka", "site": "https://pulka.boreale.dev/",
+                  "try": "https://pulka.boreale.dev/simulator/"},
     "aurore": {"name": "Aurore", "repo": "Aurore", "site": "https://aurore.boreale.dev/",
                "try": "https://aurore.boreale.dev/demo/"},
 }
