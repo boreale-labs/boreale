@@ -24,7 +24,7 @@ BRANDING = ROOT / "branding"
 
 # The sites' menus show the products, Lantern, its SDK and its Bridge, not the
 # tools inside them (kit, link).
-PROJECTS = ("boreale", "playguard", "pulka", "aurore", "ha", "atlas", "lantern", "sdk", "bridge")
+PROJECTS = ("boreale", "playguard", "pulka", "aurore", "ha", "atlas", "bivouac", "lantern", "sdk", "bridge")
 
 # The site icons every site serves from its assets.
 def site_icons(project: str, assets: str) -> dict[str, str]:
@@ -94,7 +94,6 @@ TARGETS: dict[str, dict[str, str]] = {
     "Bivouac": {
         "branding/icon.svg": "bivouac/icon.svg",
         "branding/mark.svg": "bivouac/mark.svg",
-        "site/assets/marks/bivouac.svg": "bivouac/mark.svg",  # until boreale-site's menus name it
         **site_icons("bivouac", "site/assets"),
     },
 }
