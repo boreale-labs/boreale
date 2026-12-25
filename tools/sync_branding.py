@@ -91,6 +91,12 @@ TARGETS: dict[str, dict[str, str]] = {
     "Atlas": {
         **site_icons("atlas", "site/assets"),
     },
+    "Bivouac": {
+        "branding/icon.svg": "bivouac/icon.svg",
+        "branding/mark.svg": "bivouac/mark.svg",
+        "site/assets/marks/bivouac.svg": "bivouac/mark.svg",  # until boreale-site's menus name it
+        **site_icons("bivouac", "site/assets"),
+    },
 }
 
 
