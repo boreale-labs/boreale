@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BRANDING = ROOT / "branding"
 # The projects with a site: the picture of a shared link to it is the site's own, drawn from its home page in each
 # language (boreale-site's tools/share_images.py), and their repository's social preview is that picture too.
-SITED = ("boreale", "playguard", "pulka", "aurore", "ha", "atlas", "lantern", "sdk", "bridge")
+SITED = ("boreale", "playguard", "pulka", "aurore", "ha", "atlas", "lantern", "sdk", "bridge", "bivouac")
 
 # The colours (branding/README.md, "The colours").
 ABYSS, NIGHT, SNOW, MIST = "#0B1424", "#0E1A33", "#E8EEF7", "#A9B6CC"
@@ -64,6 +64,20 @@ def pulka(ink: str, sled: str, t: int = 0) -> str:
     return (f'<path d="{PULKA_CASE}" fill="{ink}" fill-rule="evenodd"/>'
             f'<rect x="130" y="92" width="24" height="60" rx="6" transform="rotate(-14 130 152) translate(5 -1)" fill="{ink}"/>'
             f'<path d="{PULKA_SLED}" fill="none" stroke="{sled}" stroke-width="{15 + t}" stroke-linecap="round"/>')
+
+
+# Bivouac's drawing: a tent, its pole and its open door, pitched on the ground,
+# a star over it.
+BIVOUAC_TENT = "M122 88 Q 135 138 177 166 L 143 166 Q 128 147 122 117 Q 116 147 101 166 L 67 166 Q 109 138 122 88 Z"
+BIVOUAC_STAR = "M172 72 L 176.5 85.5 L 190 90 L 176.5 94.5 L 172 108 L 167.5 94.5 L 154 90 L 167.5 85.5 Z"
+
+
+def bivouac(ink: str) -> str:
+    """Bivouac's drawing in one ink."""
+    return (f'<path d="{BIVOUAC_TENT}" fill="{ink}" stroke="{ink}" stroke-width="8" stroke-linejoin="round"/>'
+            f'<path d="M122 92 L 122 74" stroke="{ink}" stroke-width="8" stroke-linecap="round"/>'
+            f'<rect x="64" y="178" width="128" height="12" rx="6" fill="{ink}"/>'
+            f'<path d="{BIVOUAC_STAR}" fill="{ink}"/>')
 
 
 # Each project: its name, its wordmark, what it does (the banner's line, the
@@ -163,6 +177,12 @@ PROJECTS: dict[str, dict] = {
             + f'<rect x="66" y="150" width="124" height="12" rx="6" fill="{SNOW}"/>'
             + snow("M104 125 L 104 150 M128 112 L 128 150 M152 125 L 152 150", 8, fill=False)
         ),
+    ),
+    "bivouac": dict(
+        name="Bivouac",
+        tagline="Up-to-date homebrew for your console",
+        frame=SQUARE, line=HIGH, mountains=False, scale=0.8,
+        glyph=bivouac(SNOW),
     ),
     "kit": dict(
         name="boreale-kit", tool=True,
@@ -297,6 +317,13 @@ def _atlas(ink: str, t: int) -> str:
             f'<path d="M128 106 L 132 118 L 144 119 L 135 127 L 138 139 L 128 132 L 118 139 L 121 127 L 112 119 L 124 118 Z" fill="{ink}"/>')
 
 
+def _bivouac(ink: str, t: int) -> str:
+    if not t:
+        return bivouac(ink)
+    # Under 24 px, the tent alone, larger: the star and the ground would blur.
+    return (f'<path d="M128 84 Q 143 142 188 176 L 156 176 Q 134 152 128 120 Q 122 152 100 176 L 68 176 Q 113 142 128 84 Z" fill="{ink}" stroke="{ink}" stroke-width="{4 + t}" stroke-linejoin="round"/>')
+
+
 # frame, how it is drawn (a path, or Aurore's rounded square), the drawing,
 # a transform for the drawing and the frame together.
 SMALL = {
@@ -306,6 +333,7 @@ SMALL = {
     "aurore": (None, _aurore, ""),
     "ha": (HOUSE, _ha, ""),
     "atlas": (SQUARE, _atlas, ""),
+    "bivouac": (SQUARE, _bivouac, ""),
 }
 AURORE_FRAME = 'x="42" y="42" width="172" height="172" rx="34"'
 
