@@ -118,7 +118,7 @@ PROJECTS: dict[str, dict] = {
     "probe": dict(
         name="Probe", tool=True, console=True,
         tagline="What a console lets a homebrew do, tried and written down",
-        features="Inside boreale-link · Switch and Switch 2 · Services tried one by one · A report on the SD card",
+        features="A homebrew of its own · Switch and Switch 2 · Services tried one by one · A report on the SD card",
     ),
     "kit": dict(
         name="boreale-kit", tool=True,

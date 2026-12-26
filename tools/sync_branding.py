@@ -91,8 +91,8 @@ TARGETS: dict[str, dict[str, str]] = {
     "Atlas": {
         **site_icons("atlas", "site/assets"),
     },
-    "boreale-link": {
-        "probe/icon.jpg": "probe/png/icon-256.jpg",
+    "boreale-probe": {
+        "icon.jpg": "probe/png/icon-256.jpg",
     },
     "Bivouac": {
         "branding/icon.svg": "bivouac/icon.svg",
