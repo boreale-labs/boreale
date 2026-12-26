@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <!-- Probe's social preview (1280 × 640: GitHub's Settings › General), written by tools/brand.py: the aurora's curtain over the night, the icon, the name, what it does, what it has, and Boréale's pill. Sora. -->
+  <defs>
+    <linearGradient id="s-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1020"/><stop offset="1" stop-color="#141B2E"/></linearGradient>
+    <linearGradient id="s-word" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00FFCC"/><stop offset="0.55" stop-color="#33BBFF"/><stop offset="1" stop-color="#8A5CFF"/></linearGradient>
+    <linearGradient id="s-colour" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00FFCC" stop-opacity="0"/><stop offset="0.25" stop-color="#00FFCC"/><stop offset="0.65" stop-color="#33BBFF"/><stop offset="0.9" stop-color="#8A5CFF"/><stop offset="1" stop-color="#8A5CFF" stop-opacity="0"/></linearGradient>
+    <linearGradient id="s-rise" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="0.3" stop-color="#fff" stop-opacity="0.5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <pattern id="s-rays" width="14" height="640" patternUnits="userSpaceOnUse"><rect width="14" height="640" fill="#fff" opacity="0.5"/><rect x="3.5" width="6.3" height="640" fill="#fff"/></pattern>
+    <filter id="s-soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4.2 2"/></filter>
+    <filter id="s-line" x="-10%" y="-100%" width="120%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+    <mask id="s-rays-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="640"><rect width="1280" height="640" fill="url(#s-rays)" filter="url(#s-soft)"/></mask>
+    <mask id="s-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="640"><path d="M0 330 C 220 220, 440 360, 700 270 S 1100 180, 1280 230 L 1280 0 L 0 0 Z" fill="url(#s-rise)"/></mask>
+    <clipPath id="s-tile"><rect x="560" y="110" width="160" height="160" rx="36"/></clipPath>
+  </defs>
+  <rect width="1280" height="640" fill="url(#s-sky)"/>
+  <g opacity="0.55">
+    <g mask="url(#s-fade)"><rect width="1280" height="640" fill="url(#s-colour)" mask="url(#s-rays-mask)"/></g>
+    <path d="M0 330 C 220 220, 440 360, 700 270 S 1100 180, 1280 230" fill="none" stroke="url(#s-colour)" stroke-width="10" filter="url(#s-line)"/>
+    <path d="M0 330 C 220 220, 440 360, 700 270 S 1100 180, 1280 230" fill="none" stroke="url(#s-colour)" stroke-width="2.5" opacity="0.8"/>
+  </g>
+  <g fill="#E8EEF7">
+    <circle cx="140" cy="60" r="1.6" opacity="0.7"/><circle cx="1130" cy="70" r="1.4" opacity="0.8"/>
+    <circle cx="1200" cy="520" r="1.2" opacity="0.6"/><circle cx="90" cy="560" r="1.2" opacity="0.5"/>
+    <circle cx="640" cy="40" r="1.3" opacity="0.6"/><circle cx="980" cy="600" r="1" opacity="0.5"/>
+  </g>
+  <g clip-path="url(#s-tile)"><svg x="560" y="110" width="160" height="160" viewBox="0 0 256 256"><defs>
+    <linearGradient id="i-i-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#110E33"/><stop offset="0.5" stop-color="#2C2468"/><stop offset="0.8" stop-color="#62459A"/></linearGradient>
+    <linearGradient id="i-i-colour" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00FFCC"/><stop offset="0.6" stop-color="#33BBFF"/><stop offset="1" stop-color="#8A5CFF"/></linearGradient>
+    <linearGradient id="i-i-rise" gradientUnits="userSpaceOnUse" x1="0" y1="124" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="i-i-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9E7A" stop-opacity="0"/><stop offset="1" stop-color="#FFB98A" stop-opacity="0.55"/></linearGradient>
+    <pattern id="i-i-rays" width="11" height="256" patternUnits="userSpaceOnUse"><rect width="11" height="256" fill="#fff" opacity="0.5"/><rect x="2" width="3" height="256" fill="#fff"/><rect x="7" width="2" height="256" fill="#fff" opacity="0.8"/></pattern>
+    <filter id="i-i-ray-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6 0"/></filter>
+    <mask id="i-i-curtain" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><g filter="url(#i-i-ray-blur)"><rect x="-8" width="272" height="256" fill="url(#i-i-rays)"/></g></mask>
+    <mask id="i-i-low" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><path d="M0 116 C 50 78, 104 128, 162 90 S 232 60, 256 72 L 256 0 L 0 0 Z" fill="url(#i-i-rise)"/></mask>
+    <mask id="i-i-high" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><path d="M0 74 C 60 52, 120 86, 176 58 S 236 40, 256 46 L 256 0 L 0 0 Z" fill="url(#i-i-rise)"/></mask>
+    <filter id="i-i-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#030816" flood-opacity="0.5"/></filter>
+  </defs>
+  <rect width="256" height="256" fill="url(#i-i-sky)"/>
+  <circle cx="22" cy="95" r="1.1" fill="#E8EEF7" opacity="0.65"/><circle cx="95" cy="101" r="1.7" fill="#E8EEF7" opacity="0.9"/><circle cx="198" cy="99" r="1.1" fill="#E8EEF7" opacity="0.65"/><circle cx="213" cy="50" r="1.4" fill="#E8EEF7" opacity="0.9"/><circle cx="106" cy="11" r="1.7" fill="#E8EEF7" opacity="0.65"/><circle cx="173" cy="83" r="0.9" fill="#E8EEF7" opacity="0.9"/><circle cx="31" cy="91" r="0.9" fill="#E8EEF7" opacity="0.65"/><circle cx="168" cy="46" r="0.9" fill="#E8EEF7" opacity="0.9"/><circle cx="95" cy="57" r="0.9" fill="#E8EEF7" opacity="0.65"/>
+  <g opacity="0.3" mask="url(#i-i-high)"><rect width="256" height="256" fill="url(#i-i-colour)"/></g>
+  <g opacity="0.75" mask="url(#i-i-low)"><rect width="256" height="256" fill="url(#i-i-colour)" mask="url(#i-i-curtain)"/></g>
+  <path d="M0 116 C 50 78, 104 128, 162 90 S 232 60, 256 72" fill="none" stroke="url(#i-i-colour)" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+  
+  <path d="M0 176 L 22 150 L 40 164 L 70 122 L 92 150 L 112 136 L 140 166 L 168 118 L 196 152 L 214 140 L 256 172 L 256 256 L 0 256 Z" fill="#51408F"/><path d="M70 122 L 92 150 L 80 152 L 74 140 Z M168 118 L 196 152 L 184 150 L 176 136 Z M22 150 L 40 164 L 30 164 Z" fill="#E8EEF7" opacity="0.16"/>
+  <path d="M0 196 L 30 172 L 54 186 L 86 160 L 118 190 L 150 168 L 182 192 L 214 166 L 256 192 L 256 256 L 0 256 Z" fill="#2B255C"/>
+  <path d="M0 212 C 50 196, 96 206, 138 202 S 220 190, 256 204 L 256 256 L 0 256 Z" fill="#100E2C"/>
+  <g filter="url(#i-i-shadow)" transform="translate(128 104) scale(0.62) translate(-128 -130)"><defs><linearGradient id="i-i-m-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00FFCC"/><stop offset="0.65" stop-color="#33BBFF"/><stop offset="1" stop-color="#8A5CFF"/></linearGradient></defs>
+  <path d="M58 40 L 198 40 Q 214 40 214 56 L 214 200 Q 214 216 198 216 L 58 216 Q 42 216 42 200 L 42 56 Q 42 40 58 40 Z" fill="#0E1A33" stroke="url(#i-i-m-colour)" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M66 132 H 100 L 114 96 L 134 168 L 150 120 L 158 132 H 190" fill="none" stroke="#E8EEF7" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g></svg></g>
+  <text x="640" y="400" text-anchor="middle" font-family="Sora" font-weight="700" font-size="104" letter-spacing="-2.5" fill="#E8EEF7">Probe</text>
+  <rect x="580" y="424" width="120" height="5" rx="2.5" fill="url(#s-word)"/>
+  <text x="640" y="484" text-anchor="middle" font-family="Sora" font-size="30" fill="#A9B6CC">What a console lets a homebrew do, tried and written down</text>
+  <text x="640" y="548" text-anchor="middle" font-family="Sora" font-size="22" fill="#6F7E99">Inside boreale-link · Switch and Switch 2 · Services tried one by one · A report on the SD card</text>
+  <g transform="translate(1004 572)"><rect width="236" height="52" rx="26" fill="#0E1A33" stroke="#22324F" stroke-width="2"/><svg x="12" y="8" width="36" height="36" viewBox="0 0 256 256"><defs><linearGradient id="b-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00FFCC"/><stop offset="0.65" stop-color="#33BBFF"/><stop offset="1" stop-color="#8A5CFF"/></linearGradient><clipPath id="b-sky"><circle cx="128" cy="128" r="84"/></clipPath></defs>
+  <circle cx="128" cy="128" r="92" fill="#0E1A33" stroke="url(#b-colour)" stroke-width="16"/>
+  <path clip-path="url(#b-sky)" d="M36 156 C 76 116, 108 172, 140 132 S 196 104, 224 126" fill="none" stroke="url(#b-colour)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M128 52 C 132 78, 138 84, 160 88 C 138 92, 132 98, 128 124 C 124 98, 118 92, 96 88 C 118 84, 124 78, 128 52 Z" fill="#E8EEF7"/></svg><text x="58" y="34" font-family="Sora" font-weight="400" font-size="20" fill="#A9B6CC">part of <tspan font-weight="700" fill="#E8EEF7">Boréale</tspan></text></g>
+</svg>

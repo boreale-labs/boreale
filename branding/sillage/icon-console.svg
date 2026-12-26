@@ -1,24 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <!-- Sillage's HOME menu icon (icon.jpg), written by tools/brand.py: the night sky and the aurora's curtain over the whole square, its mark lifted by a shadow, its name in Sora 700. Everywhere else, icon.svg. -->
+  <!-- Sillage's HOME menu icon (icon.jpg), written by tools/brand.py: its icon's landscape and mark, its name in Sora 700 on the near ground. Everywhere else, icon.svg. -->
   <defs>
-    <linearGradient id="c-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1430"/><stop offset="0.7" stop-color="#1A3557"/><stop offset="1" stop-color="#0A1020"/></linearGradient>
+    <linearGradient id="c-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1230"/><stop offset="0.5" stop-color="#1D3462"/><stop offset="0.8" stop-color="#566392"/></linearGradient>
     <linearGradient id="c-colour" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00FFCC"/><stop offset="0.6" stop-color="#33BBFF"/><stop offset="1" stop-color="#8A5CFF"/></linearGradient>
-    <linearGradient id="c-rise" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <pattern id="c-rays" width="9" height="256" patternUnits="userSpaceOnUse"><rect width="9" height="256" fill="#fff" opacity="0.55"/><rect x="2" width="4" height="256" fill="#fff"/></pattern>
-    <filter id="c-ray-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6 0"/></filter>
-    <mask id="c-curtain" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><g filter="url(#c-ray-blur)"><rect width="256" height="256" fill="url(#c-rays)"/></g></mask>
-    <mask id="c-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><path d="M0 128 C 60 88, 110 138, 170 98 S 240 68, 256 78 L 256 0 L 0 0 Z" fill="url(#c-rise)"/></mask>
-    <filter id="c-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-    <filter id="c-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.55"/></filter>
+    <linearGradient id="c-rise" gradientUnits="userSpaceOnUse" x1="0" y1="124" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="c-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9E7A" stop-opacity="0"/><stop offset="1" stop-color="#FFB98A" stop-opacity="0.55"/></linearGradient>
+    <pattern id="c-rays" width="11" height="256" patternUnits="userSpaceOnUse"><rect width="11" height="256" fill="#fff" opacity="0.5"/><rect x="2" width="3" height="256" fill="#fff"/><rect x="7" width="2" height="256" fill="#fff" opacity="0.8"/></pattern>
+    <filter id="c-ray-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6 0"/></filter>
+    <mask id="c-curtain" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><g filter="url(#c-ray-blur)"><rect x="-8" width="272" height="256" fill="url(#c-rays)"/></g></mask>
+    <mask id="c-low" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><path d="M0 116 C 50 78, 104 128, 162 90 S 232 60, 256 72 L 256 0 L 0 0 Z" fill="url(#c-rise)"/></mask>
+    <mask id="c-high" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><path d="M0 74 C 60 52, 120 86, 176 58 S 236 40, 256 46 L 256 0 L 0 0 Z" fill="url(#c-rise)"/></mask>
+    <filter id="c-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#030816" flood-opacity="0.5"/></filter>
   </defs>
   <rect width="256" height="256" fill="url(#c-sky)"/>
-  <g mask="url(#c-fade)"><rect width="256" height="256" fill="url(#c-colour)" opacity="0.8" mask="url(#c-curtain)"/></g>
-  <g mask="url(#c-fade)" filter="url(#c-blur)"><rect width="256" height="256" fill="url(#c-colour)" opacity="0.35"/></g>
-  <circle cx="40" cy="30" r="1.5" fill="#E8EEF7"/><circle cx="214" cy="146" r="1.2" fill="#E8EEF7" opacity="0.7"/><circle cx="30" cy="160" r="1" fill="#E8EEF7" opacity="0.5"/>
-  <g filter="url(#c-shadow)" transform="translate(128 102) scale(0.62) translate(-128 -130)"><defs><linearGradient id="c-m-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00FFCC"/><stop offset="0.65" stop-color="#33BBFF"/><stop offset="1" stop-color="#8A5CFF"/></linearGradient></defs>
+  <rect y="120" width="256" height="76" fill="url(#c-warm)"/><circle cx="51" cy="45" r="1.7" fill="#E8EEF7" opacity="0.45"/><circle cx="222" cy="90" r="0.9" fill="#E8EEF7" opacity="0.65"/><circle cx="161" cy="41" r="1.1" fill="#E8EEF7" opacity="0.45"/><circle cx="217" cy="103" r="1.7" fill="#E8EEF7" opacity="0.9"/><circle cx="90" cy="33" r="1.4" fill="#E8EEF7" opacity="0.9"/><circle cx="179" cy="36" r="1.4" fill="#E8EEF7" opacity="0.9"/><circle cx="211" cy="90" r="1.4" fill="#E8EEF7" opacity="0.9"/><circle cx="223" cy="60" r="1.7" fill="#E8EEF7" opacity="0.45"/><circle cx="202" cy="15" r="1.1" fill="#E8EEF7" opacity="0.65"/>
+  <g opacity="0.3" mask="url(#c-high)"><rect width="256" height="256" fill="url(#c-colour)"/></g>
+  <g opacity="0.6" mask="url(#c-low)"><rect width="256" height="256" fill="url(#c-colour)" mask="url(#c-curtain)"/></g>
+  <path d="M0 116 C 50 78, 104 128, 162 90 S 232 60, 256 72" fill="none" stroke="url(#c-colour)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  
+  <path d="M0 172 L 28 152 L 52 164 L 84 134 L 110 158 L 136 148 L 166 164 L 198 136 L 226 158 L 256 148 L 256 256 L 0 256 Z" fill="#40548A"/>
+  <path d="M0 180 C 40 172, 70 178, 110 176 S 200 170, 256 178 L 256 256 L 0 256 Z" fill="#1E2E58"/><rect y="178" width="256" height="78" fill="#2A3F70"/><rect y="178" width="256" height="78" fill="url(#c-colour)" opacity="0.16"/><path d="M24 196 h70 M120 190 h96 M60 210 h120 M150 224 h80 M16 232 h64" stroke="#E8EEF7" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/><path d="M0 236 C 70 226, 170 244, 256 232 L 256 256 L 0 256 Z" fill="#0B142C"/>
+  
+  <g filter="url(#c-shadow)" transform="translate(128 104) scale(0.62) translate(-128 -130)"><defs><linearGradient id="c-m-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00FFCC"/><stop offset="0.65" stop-color="#33BBFF"/><stop offset="1" stop-color="#8A5CFF"/></linearGradient></defs>
   <path d="M58 40 L 198 40 Q 214 40 214 56 L 214 200 Q 214 216 198 216 L 58 216 Q 42 216 42 200 L 42 56 Q 42 40 58 40 Z" fill="#0E1A33" stroke="url(#c-m-colour)" stroke-width="16" stroke-linejoin="round"/>
   <path d="M96 66 L 142 66 L 164 88 L 164 136 M92 136 L 92 72 Q 92 66 96 66" fill="none" stroke="#E8EEF7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M108 82 L 108 96 M122 82 L 122 96 M136 82 L 136 96" fill="none" stroke="#E8EEF7" stroke-width="7" stroke-linecap="round"/>
   <path d="M99 158 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M119.5 170 a4.5 4.5 0 1 0 9.0 0 a4.5 4.5 0 1 0 -9.0 0 Z M141 156 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M110.5 188 a3.5 3.5 0 1 0 7.0 0 a3.5 3.5 0 1 0 -7.0 0 Z M136 184 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 Z M161 170 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 Z" fill="#E8EEF7"/></g>
-  <text x="128" y="224" text-anchor="middle" font-family="Sora" font-weight="700" font-size="34" letter-spacing="-0.8" fill="#E8EEF7">Sillage</text>
+  <text x="128" y="228" text-anchor="middle" font-family="Sora" font-weight="700" font-size="34" letter-spacing="-0.8" fill="#E8EEF7">Sillage</text>
 </svg>
