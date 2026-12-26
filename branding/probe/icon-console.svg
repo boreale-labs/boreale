@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Probe's HOME menu icon (icon.jpg), written by tools/brand.py: its icon's landscape and mark, its name in Sora 700 on the near ground. Everywhere else, icon.svg. -->
+  <defs>
+    <linearGradient id="c-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#110E33"/><stop offset="0.5" stop-color="#2C2468"/><stop offset="0.8" stop-color="#62459A"/></linearGradient>
+    <linearGradient id="c-colour" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00FFCC"/><stop offset="0.6" stop-color="#33BBFF"/><stop offset="1" stop-color="#8A5CFF"/></linearGradient>
+    <linearGradient id="c-rise" gradientUnits="userSpaceOnUse" x1="0" y1="124" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="c-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9E7A" stop-opacity="0"/><stop offset="1" stop-color="#FFB98A" stop-opacity="0.55"/></linearGradient>
+    <pattern id="c-rays" width="11" height="256" patternUnits="userSpaceOnUse"><rect width="11" height="256" fill="#fff" opacity="0.5"/><rect x="2" width="3" height="256" fill="#fff"/><rect x="7" width="2" height="256" fill="#fff" opacity="0.8"/></pattern>
+    <filter id="c-ray-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6 0"/></filter>
+    <mask id="c-curtain" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><g filter="url(#c-ray-blur)"><rect x="-8" width="272" height="256" fill="url(#c-rays)"/></g></mask>
+    <mask id="c-low" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><path d="M0 116 C 50 78, 104 128, 162 90 S 232 60, 256 72 L 256 0 L 0 0 Z" fill="url(#c-rise)"/></mask>
+    <mask id="c-high" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><path d="M0 74 C 60 52, 120 86, 176 58 S 236 40, 256 46 L 256 0 L 0 0 Z" fill="url(#c-rise)"/></mask>
+    <filter id="c-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#030816" flood-opacity="0.5"/></filter>
+  </defs>
+  <rect width="256" height="256" fill="url(#c-sky)"/>
+  <circle cx="22" cy="95" r="1.1" fill="#E8EEF7" opacity="0.65"/><circle cx="95" cy="101" r="1.7" fill="#E8EEF7" opacity="0.9"/><circle cx="198" cy="99" r="1.1" fill="#E8EEF7" opacity="0.65"/><circle cx="213" cy="50" r="1.4" fill="#E8EEF7" opacity="0.9"/><circle cx="106" cy="11" r="1.7" fill="#E8EEF7" opacity="0.65"/><circle cx="173" cy="83" r="0.9" fill="#E8EEF7" opacity="0.9"/><circle cx="31" cy="91" r="0.9" fill="#E8EEF7" opacity="0.65"/><circle cx="168" cy="46" r="0.9" fill="#E8EEF7" opacity="0.9"/><circle cx="95" cy="57" r="0.9" fill="#E8EEF7" opacity="0.65"/>
+  <g opacity="0.3" mask="url(#c-high)"><rect width="256" height="256" fill="url(#c-colour)"/></g>
+  <g opacity="0.75" mask="url(#c-low)"><rect width="256" height="256" fill="url(#c-colour)" mask="url(#c-curtain)"/></g>
+  <path d="M0 116 C 50 78, 104 128, 162 90 S 232 60, 256 72" fill="none" stroke="url(#c-colour)" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+  
+  <path d="M0 176 L 22 150 L 40 164 L 70 122 L 92 150 L 112 136 L 140 166 L 168 118 L 196 152 L 214 140 L 256 172 L 256 256 L 0 256 Z" fill="#51408F"/><path d="M70 122 L 92 150 L 80 152 L 74 140 Z M168 118 L 196 152 L 184 150 L 176 136 Z M22 150 L 40 164 L 30 164 Z" fill="#E8EEF7" opacity="0.16"/>
+  <path d="M0 196 L 30 172 L 54 186 L 86 160 L 118 190 L 150 168 L 182 192 L 214 166 L 256 192 L 256 256 L 0 256 Z" fill="#2B255C"/>
+  <path d="M0 212 C 50 196, 96 206, 138 202 S 220 190, 256 204 L 256 256 L 0 256 Z" fill="#100E2C"/>
+  <g filter="url(#c-shadow)" transform="translate(128 104) scale(0.62) translate(-128 -130)"><defs><linearGradient id="c-m-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00FFCC"/><stop offset="0.65" stop-color="#33BBFF"/><stop offset="1" stop-color="#8A5CFF"/></linearGradient></defs>
+  <path d="M58 40 L 198 40 Q 214 40 214 56 L 214 200 Q 214 216 198 216 L 58 216 Q 42 216 42 200 L 42 56 Q 42 40 58 40 Z" fill="#0E1A33" stroke="url(#c-m-colour)" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M66 132 H 100 L 114 96 L 134 168 L 150 120 L 158 132 H 190" fill="none" stroke="#E8EEF7" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="128" y="228" text-anchor="middle" font-family="Sora" font-weight="700" font-size="34" letter-spacing="-0.8" fill="#E8EEF7">Probe</text>
+</svg>
