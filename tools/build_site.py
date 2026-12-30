@@ -28,6 +28,10 @@ kit's marks and tokens to download (branding/ is their source).
 site/forks.html is forks/: the libraries under the apps, each a fork of someone
 else's (FORKS): what it does, what the fork changes, who wrote it.
 
+site/takedown.html is takedown/: removal and copyright (DMCA) requests for
+every Boréale site and repository, asked on the form of
+.github/ISSUE_TEMPLATE/takedown.yml.
+
 site/insights.html is insights/: a pointer to Atlas's own site
 (https://atlas.boreale.dev/, ATLAS), where PlayInsights' data now lives,
 kept so that its old links still lead somewhere.
@@ -113,7 +117,8 @@ def try_url(key: str, language: str) -> str:
 
 # The pages other than 404.html, by their path under each language's folder.
 PAGES = {"": "home.html", "support/": "support.html", "how/": "how.html", "legal/": "legal.html",
-         "insights/": "insights.html", "brand/": "brand.html", "forks/": "forks.html", "news/": "news.html"}
+         "insights/": "insights.html", "brand/": "brand.html", "forks/": "forks.html", "news/": "news.html",
+         "takedown/": "takedown.html"}
 # Each project's releases, with its site's picture for a shared link: news/<project>/.
 PAGES.update({f"news/{key}/": "news.html" for key in PROJECTS})
 

@@ -1,0 +1,45 @@
+# Removal and copyright requests for every Boréale site and repository:
+# https://boreale.dev/takedown/ leads here.
+name: Removal or copyright request
+description: Ask to remove something from a Boréale site or repository, or contest a removal
+title: "Removal: "
+labels: ["removal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public: write no postal address, phone number, email address or identity document. [How removal and copyright requests are handled](https://boreale.dev/takedown/). For Bivouac, use [its own form](https://bivouac.boreale.dev/takedown/).
+  - type: dropdown
+    id: ask
+    attributes:
+      label: What you ask
+      options:
+        - Remove something
+        - Put back something removed by mistake
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Which page or file
+      description: Its address, one per line.
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What is yours
+      description: The work or the right concerned, and whether you own it or act for its owner.
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: Where it can be checked
+      description: "A public page that shows it: your repository, your site, the original release."
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything to add
