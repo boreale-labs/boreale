@@ -209,7 +209,7 @@
   "is_sdk": "Lantern in je eigen client of server, in acht programmeertalen.",
   "is_lantern": "Het open protocol tussen een gamebibliotheek en de apps die haar lezen.",
   "is_atlas": "Open data over de games van elk platform, om te verkennen.",
-  "is_bivouac": "Een index van homebrew voor Switch, Switch 2, PS4 en PS5, elke dag opnieuw gelezen bij de bron.",
+  "is_bivouac": "Een index van homebrew voor consoles van Nintendo, PlayStation en Xbox, en voor tv’s, elke dag opnieuw gelezen bij de bron.",
   "pg_title": "Limieten op de console zelf",
   "pg_text": "PlayGuard stuurt het ouderlijk toezicht van de Switch zelf aan. Geen telefoonapp, geen Nintendo-account, geen internet.",
   "pg_site": "Ontdek PlayGuard",

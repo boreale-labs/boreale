@@ -209,7 +209,7 @@
   "is_sdk": "在你自己的客户端或服务器中使用 Lantern，支持八种编程语言。",
   "is_lantern": "游戏库与读取它的应用之间的开放协议。",
   "is_atlas": "涵盖各平台游戏的开放数据，附浏览工具。",
-  "is_bivouac": "Switch、Switch 2、PS4 和 PS5 自制软件索引，每天从源头重新读取。",
+  "is_bivouac": "适用于 Nintendo、PlayStation、Xbox 主机和电视的自制软件索引，每天从源头重新读取。",
   "pg_title": "限制就在主机上",
   "pg_text": "PlayGuard 直接控制 Switch 自带的家长控制功能。无需手机应用、无需任天堂账号、无需联网。",
   "pg_site": "了解 PlayGuard",
