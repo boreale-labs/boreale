@@ -43,6 +43,8 @@ without them (no version, no releases then).
 SITE_STRICT=1 fails the build when they cannot be read, rather than publish
 a site without them (main's workflow: the site already served stays).
 SITE_URL is the site's address (https://boreale.dev/ by default).
+works-with.json is boreale-site's list of what works with Boréale's apps,
+published at the site's root as it is (the apps read it there).
 build.sha256 is a hash of everything built, for the workflow to tell whether
 a scheduled build has anything new to publish.
 """
@@ -555,6 +557,8 @@ def main() -> None:
         latest.setdefault(r["project"], r["version"])
     versions = {"schema": VERSIONS_SCHEMA, "projects": latest}
     (out / "versions.json").write_text(json.dumps(versions, indent=1) + "\n", encoding="utf-8")
+    # What works with Boréale's apps: the apps read it here, so a new entry needs no release of theirs.
+    shutil.copy(boreale.LIBRARY / "works-with.json", out / "works-with.json")
     (out / "manifest.webmanifest").write_text(manifest(first), encoding="utf-8")
     shutil.copy(SITE / "assets" / "favicon.ico", out / "favicon.ico")  # asked for at the root by old browsers
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")

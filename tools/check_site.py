@@ -13,6 +13,7 @@
   none empty (but fr.json's legal_translation: the French legal page is the
   original), no common text repeated here;
 - boreale-site's colours (the :root of boreale.css, every site's) equal branding/tokens.json's;
+- works-with.json, the apps' list, passes boreale-site's check_works_with;
 - feed.atom and sitemap.xml read as XML, manifest.webmanifest's icons are there.
 """
 import json
@@ -47,6 +48,7 @@ def main() -> None:
     found, pages = check.pages(site, boreale.Site("boreale", os.environ.get("SITE_URL")), chrome=True)
     errors += found
     errors += token_errors()
+    errors += boreale.check_works_with(site / "works-with.json")
 
     for name in ("feed.atom", "sitemap.xml"):
         try:

@@ -27,6 +27,7 @@ A first visit to the root goes to the browser's language when the site has it (C
 - A **Content-Security-Policy** on every page (a `<meta>`: GitHub Pages sends no headers): only the site's own files, no inline script or style; the one address it may send to is Umami's (`connect-src`).
 - `.well-known/security.txt` (RFC 9116): a flaw is reported privately on GitHub; it expires a year after the month it was built in.
 - `SITE_URL` is the site's address (`https://boreale.dev/` by default).
+- `works-with.json`: what works with Boréale's apps (companions, compatible apps, integrations), copied from boreale-site (`docs/reference.md` there says what gets listed) and published at `https://boreale.dev/works-with.json`, where the apps read it. To change the list, change it in boreale-site, then move the submodule here. Its `schema` goes up when a field changes meaning.
 - `build.sha256`: a hash of everything built, for the workflow to tell whether a scheduled build has anything new.
 
 ## The village
