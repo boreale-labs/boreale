@@ -391,7 +391,12 @@ def page(language: str, catalog: dict, body: str, root: str, url: str, title: st
     latest = {}
     for r in found:
         latest.setdefault(r["project"], r["version"])
+    # Kept as boreale-site's Releases when GitHub was read: in a plain dict the
+    # menu keeps sites.json's last known "soon" for a project that has a release.
+    unknown = getattr(VERSIONS, "unknown", None)
     latest = {**VERSIONS, **latest}
+    if unknown is not None:
+        latest = boreale.Releases(latest, unknown=unknown - set(latest))
     for key, one in SITES.items():
         values[f"{key}_url"] = one["url"] + folder(language)
     for key in PROJECTS:

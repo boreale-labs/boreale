@@ -208,7 +208,7 @@
   "is_sdk": "Lantern dans votre client ou votre serveur, en huit langages.",
   "is_lantern": "Le protocole ouvert entre une bibliothèque de jeux et les apps qui la lisent.",
   "is_atlas": "Des données ouvertes sur les jeux de chaque plateforme, à explorer.",
-  "is_bivouac": "Un index des homebrews Switch, Switch 2, PS4 et PS5, relu chaque jour à la source.",
+  "is_bivouac": "Un index des homebrews pour les consoles Nintendo, PlayStation et Xbox, et pour les téléviseurs, relu chaque jour à la source.",
   "pg_title": "Des limites posées sur la console",
   "pg_text": "PlayGuard pilote le contrôle parental de la Switch elle-même. Ni app sur téléphone, ni compte Nintendo, ni internet.",
   "pg_site": "Découvrir PlayGuard",
