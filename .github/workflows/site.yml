@@ -35,6 +35,7 @@ jobs:
     uses: boreale-labs/boreale-site/.github/workflows/site.yml@304b9b93188e2df600cb3e14699ddcd8240eea45 # main after #81
     with:
       timeout_minutes: 25
+      fetch_depth: 0   # the history dates the sitemap
       layout_timeout_minutes: 15
       browsers: '["chromium", "firefox", "webkit"]'
       # Every page on a phone; the English pages and the longest languages' home page on the other screens too.
