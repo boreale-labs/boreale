@@ -338,7 +338,8 @@ def structured(language: str, catalog: dict, found: list) -> str:
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "Organization", "@id": SITE_URL + "#boreale", "name": "Boréale", "url": SITE_URL,
-             "logo": SITE_URL + "assets/icon-512.png", "sameAs": [f"https://github.com/{OWNER}"]},
+             "logo": SITE_URL + "assets/icon-512.png", "description": catalog["description"],
+             "sameAs": [f"https://github.com/{ORG}", f"https://github.com/{OWNER}"]},
             {"@type": "WebSite", "name": "Boréale", "url": SITE_URL, "inLanguage": html_lang(language),
              "publisher": {"@id": SITE_URL + "#boreale"}},
         ],
@@ -381,12 +382,23 @@ def page_title(path: str, catalog: dict) -> str:
     return catalog[f"{path.strip('/')}_page_title"]
 
 
+def page_description(path: str, catalog: dict, lost: bool = False) -> str:
+    """A page's own description, for search results and shared links: the home
+    page's (and 404.html's, which no engine indexes) is the site's; each other
+    page has its catalog key, and a project's releases page names it."""
+    if not path or lost:
+        return catalog["description"]
+    if path.startswith("news/") and path != "news/":
+        return catalog["news_project_description"].replace("%project%", PROJECTS[path.split("/")[1]]["name"])
+    return catalog[f"{path.strip('/')}_page_description"]
+
+
 def page(language: str, catalog: dict, body: str, root: str, url: str, title: str,
          found: list, path: str = "", first_visit: bool = False, lost: bool = False) -> str:
     values = dict(catalog)
     # The catalogs' texts may hold HTML, but these two are also in attributes
     # (content="..."): plain text, escaped.
-    values["description"] = attribute(catalog["description"])
+    values["description"] = attribute(page_description(path, catalog, lost))
     title = attribute(title)
     latest = {}
     for r in found:
@@ -501,6 +513,25 @@ def manifest(catalog: dict) -> str:
     }, ensure_ascii=False, indent=2) + "\n"
 
 
+def llms(catalogs: dict) -> str:
+    """llms.txt: the home page in each language, then each project's site (with
+    its state while it has no release, as the menu says it) and where the
+    releases, the making of and the code are."""
+    first = catalogs[CODES[0]]
+    links = []
+    for key, site in SITES.items():
+        if key == BOREALE.key:
+            continue
+        status = None if site["status"] == "soon" and key in VERSIONS else site["status"]
+        what = first[f"is_{key}"] + (f' ({first["sites_" + status]})' if status else "")
+        links.append((site["name"], site["url"], what))
+    links += [(first["news_eyebrow"], BOREALE.address(CODES[0], "news/"), first["news_page_description"]),
+              (first["how_title"], BOREALE.address(CODES[0], "how/"), first["how_page_description"]),
+              ("GitHub", f"https://github.com/{ORG}", "The code of every project.")]
+    return BOREALE.llms("Boréale", first["description"],
+                        {code: catalogs[code]["description"] for code in CODES}, links)
+
+
 def security(now: datetime) -> str:
     """.well-known/security.txt (RFC 9116): where to report a flaw privately.
     It expires a year after the month it was built in, so that a daily build
@@ -555,6 +586,7 @@ def main() -> None:
     first = catalogs[CODES[0]]
 
     (out / "feed.atom").write_text(feed(found, first), encoding="utf-8")
+    (out / "llms.txt").write_text(llms(catalogs), encoding="utf-8")
     # The projects' latest releases, for the menu of Boréale's sites in the
     # projects' own sites, read when they are built.
     latest = {}
