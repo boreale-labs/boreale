@@ -14,6 +14,8 @@
   original), no common text repeated here;
 - boreale-site's colours (the :root of boreale.css, every site's) equal branding/tokens.json's;
 - works-with.json, the apps' list, passes boreale-site's check_works_with;
+- llms.txt is there and passes boreale-site's check (check.llms);
+- each page of a language has its own title and description (404.html apart);
 - feed.atom and sitemap.xml read as XML, manifest.webmanifest's icons are there.
 """
 import json
@@ -40,6 +42,27 @@ def token_errors() -> list[str]:
             for name, value in tokens.items() if found.get(name, "").lower() != value.lower()]
 
 
+def head_errors(site: Path) -> list[str]:
+    """Two pages of one language with the same <title> or description: a search
+    result that cannot tell them apart."""
+    seen, errors = {}, []
+    for page in sorted(site.rglob("index.html")):
+        where = page.relative_to(site).as_posix()
+        if where.startswith("assets/"):
+            continue
+        text = page.read_text(encoding="utf-8")
+        language = re.search(r'<html lang="([^"]+)"', text)
+        for what, pattern in (("title", r"<title>([^<]*)</title>"), ("description", r'<meta name="description" content="([^"]*)"')):
+            found = re.search(pattern, text)
+            if not language or not found or not found[1].strip():
+                errors.append(f"{where}: no {what}")
+                continue
+            first = seen.setdefault((language[1], what, found[1]), where)
+            if first != where:
+                errors.append(f"{where}: same {what} as {first}")
+    return errors
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -47,7 +70,11 @@ def main() -> None:
     errors = boreale.check_catalogs(ROOT / "site" / "i18n", optional={"fr": {"legal_translation"}})
     found, pages = check.pages(site, boreale.Site("boreale", os.environ.get("SITE_URL")), chrome=True)
     errors += found
+    errors += check.llms(site, boreale.Site("boreale", os.environ.get("SITE_URL")))
+    if not (site / "llms.txt").exists():
+        errors.append("llms.txt: not built")
     errors += token_errors()
+    errors += head_errors(site)
     errors += boreale.check_works_with(site / "works-with.json")
 
     for name in ("feed.atom", "sitemap.xml"):
