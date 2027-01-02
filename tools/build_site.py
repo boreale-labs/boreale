@@ -361,17 +361,20 @@ def structured(language: str, catalog: dict, found: list) -> str:
     return f'<script type="application/ld+json">{text}</script>'
 
 
-def with_lastmod(sitemap: str, found: list) -> str:
-    """The sitemap with <lastmod> on the home pages (the only ones whose
-    content follows the releases): the day of the latest release. The other
-    pages carry none, a date a build invented would teach crawlers to ignore
-    them all. Nothing without releases (an offline build)."""
-    if not found:
-        return sitemap
-    day = found[0]["date"].date().isoformat()
-    homes = {BOREALE.address(code, "") for code in CODES}
-    return re.sub(r"(<loc>([^<]+)</loc>)", lambda m: m.group(1) + (f"\n    <lastmod>{day}</lastmod>" if m.group(2) in homes else ""),
-                  sitemap)
+def lastmod(found: list) -> dict:
+    """{path: day} for the sitemap: the last commit that touched the site's
+    sources (none in a shallow clone), and for the pages whose content follows
+    the releases (the home page, news/) the latest release's day if later. A
+    date a build invented would teach crawlers to ignore them all."""
+    source = boreale.changed(ROOT, "site", "tools/build_site.py", "tools/village.py")
+    dates = dict.fromkeys(PAGES, source)
+    for path in dates:
+        if path and not path.startswith("news/"):
+            continue
+        project = path.removeprefix("news/").rstrip("/") if path else ""
+        day = next((r["date"].date().isoformat() for r in found if not project or r["project"] == project), None)
+        dates[path] = max(filter(None, (day, source)), default=None)
+    return dates
 
 
 def page_title(path: str, catalog: dict) -> str:
@@ -602,7 +605,7 @@ def main() -> None:
     (out / ".well-known").mkdir()
     (out / ".well-known" / "security.txt").write_text(security(datetime.now(timezone.utc)), encoding="utf-8")
     # Each page in each language, with every language's (search engines read hreflang there too).
-    (out / "sitemap.xml").write_text(with_lastmod(BOREALE.sitemap(PAGES), found), encoding="utf-8")
+    (out / "sitemap.xml").write_text(BOREALE.sitemap(PAGES, lastmod=lastmod(found)), encoding="utf-8")
     (out / ".nojekyll").touch()
     # What was built, as one hash: the scheduled builds publish only when it
     # differs from the one served (.github/workflows/site.yml).
